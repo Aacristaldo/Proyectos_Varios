@@ -1,0 +1,704 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kuami Admin</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <!-- Base admin -->
+  <link rel="stylesheet" href="assets/css/admin.css">
+  <!-- Herramientas (extra) -->
+  <link rel="stylesheet" href="assets/css/herramientas.css">
+</head>
+
+<body>
+  <div class="app d-flex">
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar__brand">
+        <div class="brand__logo">
+          <i class="bi bi-bag-heart-fill"></i>
+        </div>
+        <div class="brand__text">
+          <div class="brand__title">Kuami</div>
+          <div class="brand__subtitle">Panel Admin</div>
+        </div>
+
+        <button id="btnSidebar" class="btn btn-sm btn-outline-light ms-auto sidebar__toggle" type="button" title="Contraer">
+          <i class="bi bi-layout-sidebar-inset"></i>
+        </button>
+      </div>
+
+      <nav class="sidebar__nav">
+        <a class="navlink active" href="#/dashboard" data-view="dashboard">
+          <i class="bi bi-speedometer2"></i><span>Dashboard</span>
+        </a>
+
+        <a class="navlink" href="#/pedidos" data-view="pedidos">
+          <i class="bi bi-receipt"></i><span>Pedidos</span>
+          <span id="badgePedidos" class="badge rounded-pill text-bg-warning ms-auto">0</span>
+        </a>
+
+        <a class="navlink" href="#/productos" data-view="productos">
+          <i class="bi bi-box-seam"></i><span>Productos</span>
+        </a>
+
+        <a class="navlink" href="#/clientes" data-view="clientes">
+          <i class="bi bi-people"></i><span>Clientes</span>
+        </a>
+
+        <a class="navlink" href="#/herramientas" data-view="herramientas">
+          <i class="bi bi-tools"></i><span>Herramientas</span>
+        </a>
+
+        <div class="sidebar__sep"></div>
+
+        <button id="btnResetDemo" class="btn btn-sm btn-outline-light w-100 mt-2" type="button">
+          <i class="bi bi-arrow-counterclockwise me-1"></i>Reset demo
+        </button>
+      </nav>
+
+      <div class="sidebar__footer">
+        <div class="small opacity-75">v0.1 • mock + localStorage</div>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="main flex-grow-1">
+      <!-- Topbar -->
+      <header class="topbar">
+        <div class="d-flex align-items-center gap-2">
+          <button id="btnSidebarMobile" class="btn btn-outline-secondary d-lg-none" type="button">
+            <i class="bi bi-list"></i>
+          </button>
+          <h1 id="pageTitle" class="m-0">Dashboard</h1>
+        </div>
+
+        <div class="d-flex align-items-center gap-2">
+          <div class="input-group topbar__search">
+            <span class="input-group-text"><i class="bi bi-search"></i></span>
+            <input id="globalSearch" type="search" class="form-control" placeholder="Búsqueda global (pedidos/productos/clientes)">
+          </div>
+
+          <div class="dropdown">
+            <button class="btn btn-primary dropdown-toggle" data-bs-toggle="dropdown">
+              <i class="bi bi-person-circle me-1"></i> Admin
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><button class="dropdown-item" type="button"><i class="bi bi-gear me-2"></i>Configuración</button></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><button class="dropdown-item text-danger" type="button"><i class="bi bi-box-arrow-right me-2"></i>Salir</button></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+
+      <!-- Content -->
+      <section class="content container-fluid">
+
+        <!-- DASHBOARD -->
+        <div id="view-dashboard" class="view">
+          <div class="row g-3">
+            <div class="col-12 col-md-6 col-xl-3">
+              <div class="card kpi">
+                <div class="card-body">
+                  <div class="d-flex align-items-center justify-content-between">
+                    <div>
+                      <div class="text-muted">Pedidos hoy</div>
+                      <div id="kpiPedidosHoy" class="kpi__value">0</div>
+                    </div>
+                    <div class="kpi__icon"><i class="bi bi-receipt"></i></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-xl-3">
+              <div class="card kpi">
+                <div class="card-body">
+                  <div class="d-flex align-items-center justify-content-between">
+                    <div>
+                      <div class="text-muted">Pendientes</div>
+                      <div id="kpiPendientes" class="kpi__value">0</div>
+                    </div>
+                    <div class="kpi__icon"><i class="bi bi-hourglass-split"></i></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-xl-3">
+              <div class="card kpi">
+                <div class="card-body">
+                  <div class="d-flex align-items-center justify-content-between">
+                    <div>
+                      <div class="text-muted">Productos activos</div>
+                      <div id="kpiProductos" class="kpi__value">0</div>
+                    </div>
+                    <div class="kpi__icon"><i class="bi bi-box-seam"></i></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-xl-3">
+              <div class="card kpi">
+                <div class="card-body">
+                  <div class="d-flex align-items-center justify-content-between">
+                    <div>
+                      <div class="text-muted">Clientes</div>
+                      <div id="kpiClientes" class="kpi__value">0</div>
+                    </div>
+                    <div class="kpi__icon"><i class="bi bi-people"></i></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row g-3 mt-1">
+            <div class="col-12 col-xl-8">
+              <div class="card">
+                <div class="card-header d-flex align-items-center justify-content-between">
+                  <strong>Pedidos recientes</strong>
+                  <a class="btn btn-sm btn-outline-primary" href="#/pedidos">Ver todo</a>
+                </div>
+                <div class="card-body">
+                  <div class="table-responsive">
+                    <table class="table table-sm align-middle">
+                      <thead>
+                        <tr>
+                          <th>ID</th>
+                          <th>Cliente</th>
+                          <th>Fecha</th>
+                          <th>Status</th>
+                          <th class="text-end">Total</th>
+                          <th class="text-end">Señado</th>
+                          <th class="text-end">Faltante</th>
+                        </tr>
+                      </thead>
+                      <tbody id="dashPedidosRecientes"></tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12 col-xl-4">
+              <div class="card">
+                <div class="card-header"><strong>Acciones rápidas</strong></div>
+                <div class="card-body d-grid gap-2">
+                  <button class="btn btn-success" id="btnQuickAddProducto" type="button">
+                    <i class="bi bi-plus-circle me-1"></i>Agregar producto
+                  </button>
+                  <button class="btn btn-outline-secondary" id="btnQuickAddCliente" type="button">
+                    <i class="bi bi-person-plus me-1"></i>Agregar cliente
+                  </button>
+                  <button class="btn btn-outline-warning" id="btnQuickPedidoPendiente" type="button">
+                    <i class="bi bi-lightning-charge me-1"></i>Crear pedido demo (pendiente)
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PEDIDOS -->
+        <div id="view-pedidos" class="view d-none">
+          <div class="card">
+            <div class="card-header d-flex flex-wrap gap-2 align-items-center justify-content-between">
+              <strong>Pedidos</strong>
+              <div class="d-flex flex-wrap gap-2">
+                <button class="btn btn-sm btn-outline-secondary" id="btnExportPedidos" type="button">
+                  <i class="bi bi-download me-1"></i>Exportar CSV
+                </button>
+                <button class="btn btn-sm btn-primary" id="btnAddPedidoDemo" type="button">
+                  <i class="bi bi-plus-circle me-1"></i>Nuevo (demo)
+                </button>
+              </div>
+            </div>
+
+            <div class="card-body">
+              <div class="row g-2 mb-3">
+                <div class="col-12 col-md-4">
+                  <label class="form-label">Buscar</label>
+                  <input id="fPedidoSearch" type="search" class="form-control" placeholder="ID, cliente, items...">
+                </div>
+
+                <div class="col-6 col-md-3">
+                  <label class="form-label">Status</label>
+                  <select id="fPedidoStatus" class="form-select">
+                    <option value="">Todos</option>
+                    <option value="pendiente">Pendiente</option>
+                    <option value="en_proceso">En proceso</option>
+                    <option value="listo">Listo</option>
+                    <option value="entregado">Entregado</option>
+                    <option value="cancelado">Cancelado</option>
+                  </select>
+                </div>
+
+                <div class="col-6 col-md-2">
+                  <label class="form-label">Desde</label>
+                  <input id="fPedidoFrom" type="date" class="form-control">
+                </div>
+
+                <div class="col-6 col-md-2">
+                  <label class="form-label">Hasta</label>
+                  <input id="fPedidoTo" type="date" class="form-control">
+                </div>
+
+                <div class="col-6 col-md-1 d-flex align-items-end">
+                  <button id="btnClearPedidos" class="btn btn-outline-secondary w-100" type="button" title="Limpiar">
+                    <i class="bi bi-eraser"></i>
+                  </button>
+                </div>
+              </div>
+
+              <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                 <thead class="table-light">
+                    <tr>
+                      <th style="width:56px;"></th>
+                      <th>ID</th>
+                      <th>Cliente</th>
+                      <th>Fecha</th>
+                      <th>Status</th>
+                      <th class="text-end">Total</th>
+                      <th class="text-end">Señado</th>
+                      <th class="text-end">Faltante</th>
+                      <th class="text-end">Acciones</th>
+                    </tr>
+                  </thead>
+                  <tbody id="pedidosBody"></tbody>
+                </table>
+              </div>
+
+              <div class="d-flex justify-content-between align-items-center mt-2">
+                <div class="text-muted small" id="pedidosCount">0 pedidos</div>
+                <div class="small text-muted">Tip: click en la flecha para expandir la fila</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PRODUCTOS -->
+        <div id="view-productos" class="view d-none">
+          <div class="card">
+            <div class="card-header d-flex flex-wrap gap-2 align-items-center justify-content-between">
+              <strong>Productos</strong>
+              <div class="d-flex flex-wrap gap-2">
+                <button class="btn btn-sm btn-outline-secondary" id="btnExportProductos" type="button">
+                  <i class="bi bi-download me-1"></i>Exportar CSV
+                </button>
+                <button class="btn btn-sm btn-primary" id="btnAddProducto" type="button">
+                  <i class="bi bi-plus-circle me-1"></i>Agregar
+                </button>
+              </div>
+            </div>
+
+            <div class="card-body">
+              <div class="row g-2 mb-3">
+                <div class="col-12 col-md-5">
+                  <label class="form-label">Buscar</label>
+                  <input id="fProdSearch" type="search" class="form-control" placeholder="Nombre, SKU...">
+                </div>
+                <div class="col-6 col-md-3">
+                  <label class="form-label">Visibilidad</label>
+                  <select id="fProdVisible" class="form-select">
+                    <option value="">Todos</option>
+                    <option value="visible">Visible</option>
+                    <option value="oculto">Oculto</option>
+                  </select>
+                </div>
+                <div class="col-6 col-md-3">
+                  <label class="form-label">Stock</label>
+                  <select id="fProdStock" class="form-select">
+                    <option value="">Todos</option>
+                    <option value="con_stock">Con stock</option>
+                    <option value="sin_stock">Sin stock</option>
+                  </select>
+                </div>
+                <div class="col-12 col-md-1 d-flex align-items-end">
+                  <button id="btnClearProductos" class="btn btn-outline-secondary w-100" type="button" title="Limpiar">
+                    <i class="bi bi-eraser"></i>
+                  </button>
+                </div>
+              </div>
+
+              <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                  <thead class="table-light">
+                    <tr>
+                      <th style="width:72px;">Foto</th>
+                      <th>Producto</th>
+                      <th>SKU</th>
+                      <th class="text-end">Precio</th>
+                      <th class="text-center">Stock</th>
+                      <th class="text-center">Visible</th>
+                      <th class="text-end">Acciones</th>
+                    </tr>
+                  </thead>
+                  <tbody id="productosBody"></tbody>
+                </table>
+              </div>
+
+              <div class="text-muted small" id="productosCount">0 productos</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CLIENTES -->
+        <div id="view-clientes" class="view d-none">
+          <div class="card">
+            <div class="card-header d-flex flex-wrap gap-2 align-items-center justify-content-between">
+              <strong>Clientes</strong>
+              <div class="d-flex flex-wrap gap-2">
+                <button class="btn btn-sm btn-outline-secondary" id="btnExportClientes" type="button">
+                  <i class="bi bi-download me-1"></i>Exportar CSV
+                </button>
+                <button class="btn btn-sm btn-primary" id="btnAddCliente" type="button">
+                  <i class="bi bi-person-plus me-1"></i>Agregar
+                </button>
+              </div>
+            </div>
+
+            <div class="card-body">
+              <div class="row g-2 mb-3">
+                <div class="col-12 col-md-11">
+                  <label class="form-label">Buscar</label>
+                  <input id="fCliSearch" type="search" class="form-control" placeholder="Nombre, teléfono, email...">
+                </div>
+                <div class="col-12 col-md-1 d-flex align-items-end">
+                  <button id="btnClearClientes" class="btn btn-outline-secondary w-100" type="button" title="Limpiar">
+                    <i class="bi bi-eraser"></i>
+                  </button>
+                </div>
+              </div>
+
+              <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                  <thead class="table-light">
+                    <tr>
+                      <th>ID</th>
+                      <th>Nombre</th>
+                      <th>Teléfono</th>
+                      <th>Email</th>
+                      <th class="text-end">Acciones</th>
+                    </tr>
+                  </thead>
+                  <tbody id="clientesBody"></tbody>
+                </table>
+              </div>
+
+              <div class="text-muted small" id="clientesCount">0 clientes</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- HERRAMIENTAS (integrado, sin <main> anidado, sin links a index, sin toolsRoot duplicado) -->
+        <div id="view-herramientas" class="view d-none">
+          <div class="card">
+            <div class="card-header d-flex align-items-center justify-content-between">
+              <strong>Herramientas</strong>
+              <div class="d-flex gap-2">
+                <button class="btn btn-sm btn-outline-secondary" type="button" onclick="location.hash='#/dashboard'">
+                  <i class="bi bi-arrow-left"></i> Volver
+                </button>
+              </div>
+            </div>
+
+            <div class="card-body tools-page">
+
+              <!-- Hero -->
+              <div class="tools-hero card mb-3">
+                <div class="card-body d-flex flex-wrap justify-content-between align-items-center gap-2">
+                  <div>
+                    <div class="d-flex align-items-center gap-2">
+                      <span class="tools-badge"><i class="bi bi-tools"></i></span>
+                      <h2 class="h5 m-0 fw-bold">Herramientas Kuami</h2>
+                    </div>
+                    <div class="text-muted small mt-1">
+                      Subí fotos, ajustá el encuadre (arrastrar + zoom), previsualizá y exportá a PDF A4.
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tabs -->
+              <ul class="nav nav-tabs tools-tabs" id="toolsTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link active" id="tab-herramienta" data-bs-toggle="tab" data-bs-target="#pane-herramienta" type="button" role="tab">
+                    <i class="bi bi-magic me-1"></i>Herramienta
+                  </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link" id="tab-proximamente" data-bs-toggle="tab" data-bs-target="#pane-prox" type="button" role="tab">
+                    <i class="bi bi-stars me-1"></i>Próximamente
+                  </button>
+                </li>
+              </ul>
+
+              <div class="tab-content pt-3">
+                <!-- Pane Herramienta -->
+                <div class="tab-pane fade show active" id="pane-herramienta" role="tabpanel" aria-labelledby="tab-herramienta">
+
+                  <!-- Controles -->
+                  <div class="card mb-3">
+                    <div class="card-body">
+                      <div class="row g-3">
+                        <div class="col-lg-5">
+                          <div class="control-card">
+                            <div class="control-title"><i class="bi bi-images"></i> Agregar fotos</div>
+                            <input id="files" type="file" accept="image/*" multiple class="form-control">
+                            <div class="text-muted small mt-2">Podés seleccionar varias imágenes a la vez.</div>
+                          </div>
+                        </div>
+
+                        <div class="col-lg-4">
+                          <div class="control-card">
+                            <div class="control-title"><i class="bi bi-aspect-ratio"></i> Previsualización A4</div>
+                            <select id="previewSize" class="form-select">
+                              <option value="50x70">A4 con Polaroids 5×7 cm</option>
+                              <option value="70x90">A4 con Polaroids 7×9 cm</option>
+                            </select>
+
+                            <div class="mt-3">
+                              <div class="control-title"><i class="bi bi-sliders"></i> Opciones PDF</div>
+                              <label class="chip w-100 justify-content-between">
+                                <span class="d-inline-flex align-items-center gap-2">
+                                  <i class="bi bi-scissors"></i>
+                                  <span class="small">Marcas de corte</span>
+                                </span>
+                                <input id="cropMarks" type="checkbox" class="form-check-input m-0">
+                              </label>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div class="col-lg-3">
+                          <div class="control-card d-flex flex-column gap-2">
+                            <div class="control-title"><i class="bi bi-lightning-charge"></i> Acciones</div>
+                            <button id="exportPdf" class="btn btn-success btn-resp" disabled>
+                              <i class="bi bi-filetype-pdf me-1"></i>Exportar PDF A4
+                            </button>
+                            <button id="clearAll" class="btn btn-outline-danger btn-resp" disabled>
+                              <i class="bi bi-trash me-1"></i>Vaciar
+                            </button>
+                            <div class="text-muted small mt-1">Primero cargá fotos para habilitar exportación.</div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <hr class="tool-divider my-3">
+
+                      <div class="d-flex flex-wrap gap-2 align-items-center">
+                        <span class="chip"><i class="bi bi-arrows-move"></i> Arrastrar: mover encuadre</span>
+                        <span class="chip"><i class="bi bi-mouse"></i> Rueda: zoom</span>
+                        <span class="chip"><i class="bi bi-aspect-ratio"></i> Tamaños: 5×7 cm y 7×9 cm</span>
+                        <span class="text-muted small">Cada tarjeta permite elegir su tamaño.</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Grid de tarjetas -->
+                  <div id="cards" class="tool-grid mb-3"></div>
+
+                  <!-- Previsualización A4 -->
+                  <div class="card">
+                    <div class="card-body">
+                      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                        <div>
+                          <h3 class="h6 m-0 fw-bold">Previsualización hoja A4</h3>
+                          <div class="text-muted small">Vista previa (no a escala real). El PDF sale en A4 real.</div>
+                        </div>
+
+                        <div class="d-flex flex-wrap gap-2 align-items-center">
+                          <button id="refreshPreview" class="btn btn-outline-light btn-sm" type="button">
+                            <i class="bi bi-arrow-clockwise me-1"></i>Actualizar
+                          </button>
+
+                          <button id="prevPage" class="btn btn-outline-secondary btn-sm" type="button" disabled>
+                            <i class="bi bi-chevron-left"></i>
+                          </button>
+
+                          <span class="chip">
+                            <i class="bi bi-files"></i>
+                            <span id="pageInfo" class="small">Página 1 de 1</span>
+                          </span>
+
+                          <button id="nextPage" class="btn btn-outline-secondary btn-sm" type="button" disabled>
+                            <i class="bi bi-chevron-right"></i>
+                          </button>
+                        </div>
+                      </div>
+
+                      <div class="a4stage">
+                        <canvas id="a4preview" class="a4canvas" width="1200" height="1700"></canvas>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Pane Prox -->
+                <div class="tab-pane fade" id="pane-prox" role="tabpanel" aria-labelledby="tab-proximamente">
+                  <div class="card">
+                    <div class="card-body">
+                      <div class="alert alert-info mb-0">Próximamente…</div>
+                    </div>
+                  </div>
+                </div>
+              </div><!-- /tab-content -->
+
+            </div><!-- /card-body -->
+          </div><!-- /card -->
+        </div><!-- /view-herramientas -->
+
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL: Pedido status -->
+  <div class="modal fade" id="modalPedidoStatus" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+      <form class="modal-content" id="formPedidoStatus">
+        <div class="modal-header">
+          <h5 class="modal-title">Cambiar status</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <input type="hidden" id="mPedidoId">
+          <div class="mb-2">
+            <label class="form-label">Pedido</label>
+            <input type="text" class="form-control" id="mPedidoLabel" disabled>
+          </div>
+          <div>
+            <label class="form-label">Nuevo status</label>
+            <select id="mPedidoStatus" class="form-select" required>
+              <option value="pendiente">Pendiente</option>
+              <option value="en_proceso">En proceso</option>
+              <option value="listo">Listo</option>
+              <option value="entregado">Entregado</option>
+              <option value="cancelado">Cancelado</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-outline-secondary" type="button" data-bs-dismiss="modal">Cancelar</button>
+          <button class="btn btn-primary" type="submit">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Producto add/edit -->
+  <div class="modal fade" id="modalProducto" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <form class="modal-content" id="formProducto">
+        <div class="modal-header">
+          <h5 class="modal-title" id="mProdTitle">Producto</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <input type="hidden" id="mProdId">
+          <div class="row g-2">
+            <div class="col-12 col-md-6">
+              <label class="form-label">Nombre</label>
+              <input id="mProdName" class="form-control" required>
+            </div>
+            <div class="col-12 col-md-3">
+              <label class="form-label">SKU</label>
+              <input id="mProdSku" class="form-control" required>
+            </div>
+            <div class="col-12 col-md-3">
+              <label class="form-label">Precio (Gs)</label>
+              <input id="mProdPrice" type="number" min="0" step="1" class="form-control" required>
+            </div>
+
+            <div class="col-12 col-md-6">
+              <label class="form-label">Foto (URL o ruta)</label>
+              <input id="mProdImg" class="form-control" placeholder="assets/img/.... o https://...">
+            </div>
+
+            <div class="col-6 col-md-3">
+              <label class="form-label">Tiene stock</label>
+              <select id="mProdHasStock" class="form-select" required>
+                <option value="true">Sí</option>
+                <option value="false">No</option>
+              </select>
+            </div>
+
+            <div class="col-6 col-md-3">
+              <label class="form-label">Cantidad</label>
+              <input id="mProdQty" type="number" min="0" step="1" class="form-control" value="0">
+            </div>
+
+            <div class="col-12">
+              <div class="form-check form-switch mt-2">
+                <input class="form-check-input" type="checkbox" id="mProdVisible" checked>
+                <label class="form-check-label" for="mProdVisible">Visible en la tienda</label>
+              </div>
+            </div>
+
+            <div class="col-12 mt-2">
+              <div class="alert alert-info mb-0">
+                Luego podés conectar esto a BD y reemplazar el localStorage por fetch() a tu API.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button class="btn btn-outline-secondary" type="button" data-bs-dismiss="modal">Cancelar</button>
+          <button class="btn btn-primary" type="submit">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Cliente add/edit -->
+  <div class="modal fade" id="modalCliente" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+      <form class="modal-content" id="formCliente">
+        <div class="modal-header">
+          <h5 class="modal-title" id="mCliTitle">Cliente</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <input type="hidden" id="mCliId">
+          <div class="mb-2">
+            <label class="form-label">Nombre</label>
+            <input id="mCliName" class="form-control" required>
+          </div>
+          <div class="mb-2">
+            <label class="form-label">Teléfono</label>
+            <input id="mCliPhone" class="form-control" placeholder="+595..." required>
+          </div>
+          <div>
+            <label class="form-label">Email</label>
+            <input id="mCliEmail" type="email" class="form-control" placeholder="correo@..." required>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-outline-secondary" type="button" data-bs-dismiss="modal">Cancelar</button>
+          <button class="btn btn-primary" type="submit">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/admin.js"></script>
+
+  <!-- jsPDF (herramientas lo usa) -->
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js" crossorigin="anonymous"></script>
+
+  <!-- Herramientas -->
+  <script src="assets/js/herramientas.js"></script>
+</body>
+</html>

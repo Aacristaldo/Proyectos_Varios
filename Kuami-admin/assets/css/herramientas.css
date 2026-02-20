@@ -1,0 +1,282 @@
+/* assets/css/herramientas-admin.css
+   Estilos específicos para herramientas, usando tu base admin.css
+*/
+
+.tools-page{
+  padding: 16px;
+  min-height: 100vh;
+}
+
+/* Hero */
+.tools-hero{
+  border-radius: 16px;
+}
+.tools-badge{
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, rgba(31,211,122,.22), rgba(26,168,101,.12));
+  border: 1px solid rgba(31,211,122,.22);
+  color: #d7ffe8;
+}
+
+/* Tabs en oscuro */
+.tools-tabs.nav-tabs{
+  border-bottom: 1px solid rgba(255,255,255,.10);
+}
+.tools-tabs .nav-link{
+  color: rgba(238,242,255,.80);
+  border: 1px solid transparent;
+  border-bottom: none;
+  border-top-left-radius: 14px;
+  border-top-right-radius: 14px;
+  padding: 10px 14px;
+}
+.tools-tabs .nav-link:hover{
+  background: rgba(255,255,255,.04);
+  border-color: rgba(255,255,255,.08);
+}
+.tools-tabs .nav-link.active{
+  color: rgba(238,242,255,.95);
+  background: rgba(16,26,48,.78);
+  border-color: rgba(255,255,255,.10);
+  border-bottom-color: rgba(16,26,48,.78);
+}
+
+/* Bloques */
+.control-card{
+  background: rgba(255,255,255,.03);
+  border: 1px solid rgba(255,255,255,.10);
+  border-radius: 14px;
+  padding: 12px;
+}
+.control-title{
+  font-weight: 800;
+  letter-spacing: .2px;
+  display:flex;
+  align-items:center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.control-title i{
+  color: rgba(215,255,232,.92);
+}
+
+/* Inputs */
+.form-control,
+.form-select{
+  background-color: rgba(255,255,255,.06) !important;
+  color: rgba(238,242,255,.92) !important;
+  border-color: rgba(255,255,255,.14) !important;
+}
+.form-control::placeholder{
+  color: rgba(170,180,200,.70) !important;
+}
+.form-control:focus,
+.form-select:focus{
+  border-color: rgba(31,211,122,.40) !important;
+  box-shadow: 0 0 0 .2rem rgba(31,211,122,.18) !important;
+}
+
+/* Chips */
+.chip{
+  display:inline-flex;
+  align-items:center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.10);
+  background: rgba(255,255,255,.03);
+  color: rgba(238,242,255,.90);
+}
+.chip i{ opacity: .95; }
+
+/* Separador */
+.tool-divider{
+  border-color: rgba(255,255,255,.10);
+  opacity: 1;
+}
+
+/* Grid de tarjetas (para que se vea bien sin el CSS viejo) */
+.tool-grid{
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat( auto-fill, minmax(260px, 1fr) );
+}
+
+/* Preview A4 */
+.a4stage{
+  background: rgba(255,255,255,.03);
+  border: 1px solid rgba(255,255,255,.10);
+  border-radius: 16px;
+  padding: 10px;
+  overflow: auto;
+}
+.a4canvas{
+  width: 100%;
+  height: auto;
+  display:block;
+  border-radius: 12px;
+  background: rgba(0,0,0,.18);
+  border: 1px solid rgba(255,255,255,.10);
+}
+
+/* Botones */
+.btn-resp{
+  width: 100%;
+}
+
+/* Si tu iframe usa esto, evita márgenes de body */
+.tools-standalone{
+  margin: 0;
+}
+
+
+/* ====== GRID: mínimo 4 por fila ====== */
+#cards.tool-grid{
+  display: grid;
+  gap: 12px;
+  align-items: start;
+
+  /* 4 columnas por defecto (desktop) */
+  grid-template-columns: repeat(4, minmax(220px, 1fr));
+}
+
+/* Responsivo */
+@media (max-width: 1400px){
+  #cards.tool-grid{ grid-template-columns: repeat(3, minmax(220px, 1fr)); }
+}
+@media (max-width: 992px){
+  #cards.tool-grid{ grid-template-columns: repeat(2, minmax(220px, 1fr)); }
+}
+@media (max-width: 576px){
+  #cards.tool-grid{ grid-template-columns: 1fr; }
+}
+
+/* ====== CARD compacta ====== */
+.p-card{
+  background: rgba(255,255,255,.03);
+  border: 1px solid rgba(255,255,255,.10);
+  border-radius: 14px;
+  padding: 10px;
+}
+
+/* El preview NO debe ocupar toda la pantalla */
+.p-preview{
+  border: 1px solid rgba(255,255,255,.10);
+  border-radius: 12px;
+  background: rgba(0,0,0,.14);
+  padding: 8px;
+  margin: 10px 0;
+}
+
+/* Canvas responsivo y limitado de alto */
+.p-preview canvas{
+  width: 100% !important;
+  height: auto !important;
+  display: block;
+  border-radius: 10px;
+
+  /* limita tamaño visual para que entren 4 por fila */
+  max-height: 280px;
+}
+
+/* Ajuste de espaciados internos para que no “estire” */
+.p-card .form-label{ margin-bottom: 4px; }
+.p-card .small-note{ font-size: 12px; }
+.p-card .btn{ white-space: nowrap; }
+
+/* Opcional: hace los controles más compactos */
+.p-card .form-control,
+.p-card .form-select{
+  padding-top: .35rem;
+  padding-bottom: .35rem;
+}
+
+/* ===== Polaroid: NO deformar canvas ===== */
+.p-preview{
+  border: 1px solid rgba(255,255,255,.10);
+  border-radius: 14px;
+  background: rgba(0,0,0,.14);
+  padding: 10px;
+  margin: 10px 0;
+}
+
+/* “Marco” visual polaroid (misma vibe en todos) */
+.p-preview{
+  aspect-ratio: 3 / 4;            /* look polaroid */
+  display: grid;
+  place-items: center;
+}
+
+/* Canvas: que mantenga proporción y no se estire */
+.p-preview canvas{
+  width: 100% !important;
+  height: 100% !important;
+  max-height: none !important;
+  display: block;
+  border-radius: 10px;
+  object-fit: contain;            /* clave: no deforma */
+  background: transparent;
+}
+html, body{
+  height: 100%;
+  overflow: auto;   /* habilita scroll dentro del iframe */
+}
+
+
+/* ====== HACER LAS FOTOS/TARJETAS MÁS CHICAS ====== */
+/* 1) Achicar la columna mínima para que entren más “compactas” */
+#cards.tool-grid{
+  gap: 10px;
+  grid-template-columns: repeat(4, minmax(190px, 1fr)); /* antes 220px */
+}
+@media (max-width: 1400px){
+  #cards.tool-grid{ grid-template-columns: repeat(3, minmax(190px, 1fr)); }
+}
+@media (max-width: 992px){
+  #cards.tool-grid{ grid-template-columns: repeat(2, minmax(190px, 1fr)); }
+}
+
+/* 2) Card más compacta */
+.p-card{
+  padding: 8px;                 /* antes 10px */
+  border-radius: 12px;
+}
+
+/* 3) Preview polaroid MÁS CHICO (lo que estás pidiendo) */
+.p-preview{
+  padding: 8px;                 /* antes 10px */
+  margin: 8px 0;                /* antes 10px 0 */
+  border-radius: 12px;
+  aspect-ratio: 3 / 4;
+  max-width: 180px;             /* NUEVO: limita el ancho del “polaroid” */
+  margin-left: auto;            /* centra dentro de la card */
+  margin-right: auto;
+}
+
+/* 4) Canvas dentro: que no se deforme */
+.p-preview canvas{
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 10px;
+  object-fit: contain;
+}
+
+/* 5) Controles más compactos */
+.p-card .form-control,
+.p-card .form-select{
+  padding-top: .30rem;
+  padding-bottom: .30rem;
+  font-size: .92rem;
+}
+.p-card .form-label{ margin-bottom: 3px; }
+.p-card .btn{ padding: .30rem .55rem; font-size: .9rem; }
+
+/* ====== IMPORTANTE: EVITAR DOBLE SCROLL ======
+   Quitá esto si te genera scroll dentro de la página:
+   html, body{ height: 100%; overflow: auto; }
+   Mejor: no fuerces height:100% global en herramientas.
+*/

@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Sistema de Control de Accesos – INPET</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Fuente e iconos -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <!-- Tu CSS separado -->
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="logo-block">
+        <div class="logo-circle">
+          <div class="logo-inner">IN</div>
+        </div>
+        <div class="logo-text">
+          <span class="logo-text-title">INPET · ACCESOS</span>
+          <span class="logo-text-sub">Control de visitas y seguridad</span>
+        </div>
+      </div>
+
+      <div>
+        <div class="sidebar-section-label">Módulos</div>
+        <div class="menu">
+          <button type="button" class="menu-item active" data-target="mod-ingresos">
+            <i class="fas fa-user-plus"></i>
+            <span>Registros ingreso / salida</span>
+          </button>
+           <button type="button" class="menu-item" data-target="mod-registrados">
+            <i class="fas fa-id-card-clip"></i>
+            <span>Personas actualmente en planta</span>
+          </button>
+          <button type="button" class="menu-item" data-target="mod-ips">
+            <i class="fas fa-wifi"></i>
+            <span>Estado de IPs</span>
+          </button>
+          <button type="button" class="menu-item" data-target="mod-restricciones">
+            <i class="fas fa-user-slash"></i>
+            <span>Restricciones</span>
+          </button>
+          <button type="button" class="menu-item" data-target="mod-turnos">
+            <i class="fas fa-business-time"></i>
+            <span>Programación de turnos</span>
+          </button>
+          <button type="button" class="menu-item" data-target="mod-reportes">
+            <i class="fas fa-chart-line"></i>
+            <span>Reportes</span>
+          </button>
+          <button type="button" class="menu-item" data-target="mod-roles">
+            <i class="fas fa-user-gear"></i>
+            <span>Roles y permisos</span>
+          </button>
+          <button type="button" class="menu-item" data-target="mod-regularizaciones">
+            <i class="fas fa-clipboard-check"></i>
+            <span>Regularización de visitas</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <span>ㅤㅤNew Version</span>
+        <span>ㅤㅤㅤㅤKAS</span>
+      </div>
+     
+      <button type="button" class="sidebar-toggle" id="sidebarToggle" aria-label="Contraer panel">
+        <i class="fas fa-chevron-left"></i>
+      </button>
+
+
+    </aside>
+
+
+<div class="main">
+  <!-- Status arriba a la derecha (sin topbar de título) -->
+  <div class="topbar-lite">
+    <div class="topbar-status">
+      <span class="status-pill">
+        <i class="fas fa-circle"></i> Planta operativa
+      </span>
+      <span class="topbar-kpi">
+        <strong>12</strong> personas externas en planta
+      </span>
+    </div>
+  </div>
+
+
+      <main class="content">
+        <!-- MOD 1: REGISTROS INGRESO / SALIDA -->
+        <section id="mod-ingresos" class="module active">
+          <div class="module-header">
+            <div>
+              <div class="module-title">
+                <i class="fas fa-id-card-clip"></i>
+                Registros de ingreso y salida
+              </div>
+              <p class="module-desc">
+                Alta de visitas, contratistas y técnicos, selección de área, EPI entregados
+                y visualización de quién está actualmente dentro de la planta.
+              </p>
+            </div>
+            <span class="tag">Portería</span>
+          </div>
+
+      <div class="grid-2">
+        <!-- Formulario de alta -->
+        <div class="panel">
+          <div class="panel-header-row">
+            <div class="panel-title">
+              Personas actualmente en espera de registro
+              <small>Visualización con filtros</small>
+            </div>
+            <div class="panel-actions">
+              <button class="btn btn-ghost">
+                <i class="fas fa-filter"></i> Filtros
+              </button>
+              <button class="btn btn-ghost">
+                <i class="fas fa-arrow-rotate-right"></i> Actualizar
+              </button>
+            </div>
+          </div>
+
+          <div class="form-grid-3">
+            <div class="form-row">
+              <label for="filtro-empresa">Tipo  </label>
+              <select id="filtro-empresa">
+                <option>Todas</option>
+                <option>Visita</option>
+                <option>Personal Tercerizado</option>
+                <option>Estudiante</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label for="filtro-area">Entidad</label>
+              <select id="filtro-area">
+                <option>Todas</option>
+                <option>Empresa</option>
+                <option>Universidad</option>
+                <option>Colegio</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label for="filtro-estado">Estado</label>
+              <select id="filtro-estado">
+                <option>En Salida</option>
+                <option>En Entrada</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Nombre</th>
+                  <th>Empresa</th>
+                  <th>Área</th>
+                  <th>Portería</th>
+                  <th>Estado</th>
+                  <th>Hora</th>
+                
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Juan López</td>
+                  <td>Proveedor X</td>
+                  <td>Galpón A</td>
+                  <td>1</td>
+                  <td><span class="badge"><i class="fas fa-clock"></i> Pendiente de entrada</span></td>
+                  <td>08:15</td>
+                 
+                </tr>
+                <tr>
+                  <td>María Silva</td>
+                  <td>Servicio Y</td>
+                  <td>Galpón B</td>
+                  <td>2</td>
+                  <td><span class="badge"><i class="fas fa-clock"></i> Pendiente entrada</span></td>
+                  <td>09:30</td>
+                  
+                </tr>
+                <tr>
+                  <td>Pedro Gómez</td>
+                  <td>Auditoría Z</td>
+                  <td>Administración</td>
+                  <td>3</td>
+                  <td><span class="badge"><i class="fas fa-clock"></i> Pendiente salida</span></td>
+                  <td>10:05</td>
+                 
+                </tr>
+                <tr>
+                  <td>Pedro Gómez</td>
+                  <td>Auditoría Z</td>
+                  <td>Administración</td>
+                  <td>3</td>
+                  <td><span class="badge"><i class="fas fa-clock"></i> Pendiente salida</span></td>
+                  <td>10:05</td>
+                 
+                </tr>
+                <tr>
+                  <td>Pedro Gómez</td>
+                  <td>Auditoría Z</td>
+                  <td>Administración</td>
+                  <td>3</td>
+                  <td><span class="badge"><i class="fas fa-clock"></i> Pendiente salida</span></td>
+                  <td>10:05</td>
+                 
+                </tr>
+                <tr>
+                  <td>Pedro Gómez</td>
+                  <td>Auditoría Z</td>
+                  <td>Administración</td>
+                  <td>3</td>
+                  <td><span class="badge"><i class="fas fa-clock"></i> Pendiente salida</span></td>
+                  <td>10:05</td>
+                 
+                </tr>
+                <tr>
+                  <td>Pedro Gómez</td>
+                  <td>Auditoría Z</td>
+                  <td>Administración</td>
+                  <td>3</td>
+                  <td><span class="badge"><i class="fas fa-clock"></i> Pendiente salida</span></td>
+                  <td>10:05</td>
+                 
+                </tr>
+                <tr>
+                  <td>Pedro Gómez</td>
+                  <td>Auditoría Z</td>
+                  <td>Administración</td>
+                  <td>3</td>
+                  <td><span class="badge"><i class="fas fa-clock"></i> Pendiente salida</span></td>
+                  <td>10:05</td>
+                  
+                </tr>
+                <tr>
+                  <td>Pedro Gómez</td>
+                  <td>Auditoría Z</td>
+                  <td>Administración</td>
+                  <td>3</td>
+                  <td><span class="badge"><i class="fas fa-clock"></i> Pendiente salida</span></td>
+                  <td>10:05</td>
+                 
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Acciones rápidas: escaneo / foto -->
+          <div class="capture-grid">
+            <div class="capture-card">
+              <div class="capture-head">
+                <i class="fas fa-id-card"></i>
+                <div>
+                  <div class="capture-title">Escanear cédula</div>
+                  <div class="capture-sub">Cargar datos desde lector / cámara</div>
+                </div>
+              </div>
+
+              <button class="btn btn-primary capture-btn" type="button">
+                <i class="fas fa-qrcode"></i> Iniciar escaneo
+              </button>
+            </div>
+
+            <div class="capture-card">
+              <div class="capture-head">
+                <i class="fas fa-camera"></i>
+                <div>
+                  <div class="capture-title">Foto facial</div>
+                  <div class="capture-sub">Capturar imagen para registro</div>
+                </div>
+              </div>
+
+              <button class="btn btn-primary capture-btn" type="button">
+                <i class="fas fa-camera-retro"></i> Tomar foto
+              </button>
+            </div>
+          </div>
+
+
+        </div>
+
+        <div class="panel">
+          <div class="panel-header-row">
+            <div class="panel-title">
+              Formulario de ingreso
+              <small>Datos completos de la persona</small>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-row">
+              <label for="ing-nombre">Nombre</label>
+              <input id="ing-nombre" type="text" placeholder="Ej.: Juan" />
+            </div>
+            <div class="form-row">
+              <label for="ing-apellido">Apellido</label>
+              <input id="ing-apellido" type="text" placeholder="Ej.: López" />
+            </div>
+            <div class="form-row">
+              <label for="ing-cedula">Cédula / Pasaporte</label>
+              <input id="ing-cedula" type="text" placeholder="Ej.: 4.123.456" />
+            </div>
+            <div class="form-row">
+              <label for="ing-telefono">Teléfono</label>
+              <input id="ing-telefono" type="tel" placeholder="Ej.: 0981 123 456" />
+            </div>
+            <div class="form-row">
+              <label for="ing-empresa">Empresa</label>
+              <input id="ing-empresa" type="text" placeholder="Ej.: Proveedor X" />
+            </div>
+            <div class="form-row">
+              <label for="ing-contacto">Contacto interno</label>
+              <input id="ing-contacto" type="text" placeholder="Persona INPET responsable" />
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-row">
+              <label for="ing-motivo">Motivo de visita</label>
+              <textarea id="ing-motivo" placeholder="Ej.: Mantenimiento de máquina, entrega de insumos, auditoría, etc."></textarea>
+            </div>
+            <div class="form-row">
+              <label for="ing-observaciones">Observaciones</label>
+              <textarea id="ing-observaciones" placeholder="Notas para portería o seguridad"></textarea>
+            </div>
+          </div>
+
+          <div class="form-grid-3">
+            <div class="form-row">
+              <label for="ing-area">Área de acceso</label>
+              <select id="ing-area">
+                <option>Seleccionar área...</option>
+                <option>Galpón A</option>
+                <option>Galpón B</option>
+                <option>Galpón C</option>
+                <option>Administración</option>
+                <option>Depósito</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label for="ing-porteria">Portería</label>
+              <select id="ing-porteria">
+                <option>Portería 1</option>
+                <option>Portería 2</option>
+                <option>Portería 3</option>
+                <option>Portería 4</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label for="ing-aprueba">Persona que aprueba</label>
+              <input id="ing-aprueba" type="text" placeholder="Jefe / Responsable interno" />
+            </div>
+          </div>
+
+          <div class="form-grid-3">
+            <div class="form-row">
+              <label>EPIS </label>
+              <div class="checklist">
+                <label><input type="checkbox" /> Casco</label>
+                <label><input type="checkbox" /> Chaleco</label>
+                <label><input type="checkbox" /> Zapatos</label>
+                <label><input type="checkbox" /> Indumentaria</label>
+              </div>
+            </div>
+            <div class="form-row">
+              <label for="ing-hora">Hora de ingreso</label>
+              <input id="ing-hora" type="datetime-local" />
+            </div>
+            <div class="form-row">
+              <label for="ing-tipo">Tipo de registro</label>
+              <select id="ing-tipo">
+                <option>Entrada</option>
+                <option>Salida</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="display:flex; justify-content:flex-end; gap:0.5rem;">
+            <button class="btn">
+              <i class="fas fa-eraser"></i> Limpiar
+            </button>
+            <button class="btn btn-primary">
+              <i class="fas fa-plus-circle"></i> Registrar ingreso / salida
+            </button>
+          </div>
+        </div>
+      </div>
+        </section>
+
+        <!-- MOD 2: REGISTRADOS DEL DIA -->
+        <section id="mod-registrados" class="module">
+          <div class="module-header">
+            <div>
+              <div class="module-title">
+                <i class="fas fa-id-card-clip"></i>
+                Registros de ingreso y salida
+              </div>
+              <p class="module-desc">
+                Alta de visitas, contratistas y técnicos, selección de área, EPI entregados
+                y visualización de quién está actualmente dentro de la planta.
+              </p>
+            </div>
+            <span class="tag">Portería</span>
+          </div>
+          
+          <!-- Tabla de personas en planta -->
+          <div>
+            <div class="panel">
+              <div class="panel-header-row">
+                <div class="panel-title">
+                  Personas actualmente en planta
+                  <small>Visualización con filtros</small>
+                </div>
+                <div class="panel-actions">
+                  <button class="btn btn-ghost">
+                    <i class="fas fa-filter"></i> Filtros
+                  </button>
+                  <button class="btn btn-ghost">
+                    <i class="fas fa-arrow-rotate-right"></i> Actualizar
+                  </button>
+                </div>
+              </div>
+
+              <div class="form-grid-3">
+                <div class="form-row">
+                  <label for="filtro-empresa">Empresa</label>
+                  <select id="filtro-empresa">
+                    <option>Todas</option>
+                    <option>Proveedor X</option>
+                    <option>Servicio Y</option>
+                  </select>
+                </div>
+                <div class="form-row">
+                  <label for="filtro-area">Área</label>
+                  <select id="filtro-area">
+                    <option>Todas</option>
+                    <option>Galpón A</option>
+                    <option>Galpón B</option>
+                    <option>Galpón C</option>
+                  </select>
+                </div>
+                <div class="form-row">
+                  <label for="filtro-estado">Estado</label>
+                  <select id="filtro-estado">
+                    <option>En planta</option>
+                    <option>Ya salió</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="table-wrapper">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Nombre</th>
+                      <th>Empresa</th>
+                      <th>Área</th>
+                      <th>Portería</th>
+                      <th>Estado</th>
+                      <th>Hora entrada</th>
+                      <th>Acciones</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Juan López</td>
+                      <td>Proveedor X</td>
+                      <td>Galpón A</td>
+                      <td>1</td>
+                      <td><span class="badge badge-green"><i class="fas fa-circle"></i> En planta</span></td>
+                      <td>08:15</td>
+                      <td>
+                        <button class="btn btn-ghost"><i class="fas fa-door-open"></i> Registrar salida</button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>María Silva</td>
+                      <td>Servicio Y</td>
+                      <td>Galpón B</td>
+                      <td>2</td>
+                      <td><span class="badge badge-green"><i class="fas fa-circle"></i> En planta</span></td>
+                      <td>09:30</td>
+                      <td>
+                        <button class="btn btn-ghost"><i class="fas fa-door-open"></i> Registrar salida</button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>Pedro Gómez</td>
+                      <td>Auditoría Z</td>
+                      <td>Administración</td>
+                      <td>3</td>
+                      <td><span class="badge"><i class="fas fa-clock"></i> Pendiente salida</span></td>
+                      <td>10:05</td>
+                      <td>
+                        <button class="btn btn-ghost"><i class="fas fa-clipboard-check"></i> Regularizar</button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+
+        <!-- MOD 3: IPs -->
+        <section id="mod-ips" class="module">
+          <div class="module-header">
+            <div>
+              <div class="module-title">
+                <i class="fas fa-wifi"></i>
+                Vista en tiempo real del estado de IPs
+              </div>
+              <p class="module-desc">
+                Monitoreo de las IPs conectadas al sistema, cantidad de conexiones activas,
+                estado (Autorizado / Bloqueado) y última conexión.
+              </p>
+            </div>
+            <span class="tag">Seguridad de red</span>
+          </div>
+
+          <div class="grid-2">
+            <div class="panel">
+              <div class="panel-header-row">
+                <div class="panel-title">
+                  Filtros y búsqueda
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-row">
+                  <label for="ip-search">Buscar IP / Host</label>
+                  <input id="ip-search" type="text" placeholder="Ej.: 192.168.10.45 o nombre de host" />
+                </div>
+                <div class="form-row">
+                  <label for="ip-estado">Estado</label>
+                  <select id="ip-estado">
+                    <option>Todos</option>
+                    <option>Autorizado</option>
+                    <option>Bloqueado</option>
+                    <option>Conexión sospechosa</option>
+                  </select>
+                </div>
+                <div class="form-row">
+                  <label for="ip-origen">Origen</label>
+                  <select id="ip-origen">
+                    <option>Todo</option>
+                    <option>Red interna</option>
+                    <option>VPN</option>
+                    <option>Externo</option>
+                  </select>
+                </div>
+                <div class="form-row">
+                  <label for="ip-orden">Ordenar por</label>
+                  <select id="ip-orden">
+                    <option>Última conexión</option>
+                    <option>Cant. conexiones</option>
+                    <option>Estado</option>
+                  </select>
+                </div>
+              </div>
+
+              <div style="display:flex; justify-content:flex-end; gap:0.5rem;">
+                <button class="btn btn-ghost"><i class="fas fa-filter-circle-xmark"></i> Limpiar filtros</button>
+                <button class="btn btn-primary"><i class="fas fa-magnifying-glass"></i> Aplicar filtros</button>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header-row">
+                <div class="panel-title">
+                  Resumen rápido
+                </div>
+              </div>
+              <div class="grid-3">
+                <div>
+                  <label>IPs activas</label>
+                  <div style="font-size:1.3rem; font-weight:600; margin-top:0.2rem;">34</div>
+                  <div style="font-size:0.72rem; color:var(--muted);">Con conexiones en los últimos 5 minutos.</div>
+                </div>
+                <div>
+                  <label>IPs bloqueadas</label>
+                  <div style="font-size:1.3rem; font-weight:600; margin-top:0.2rem; color:#fecaca;">3</div>
+                  <div style="font-size:0.72rem; color:var(--muted);">Marcadas como sospechosas.</div>
+                </div>
+                <div>
+                  <label>Intentos recientes</label>
+                  <div style="font-size:1.3rem; font-weight:600; margin-top:0.2rem;">7</div>
+                  <div style="font-size:0.72rem; color:var(--muted);">Reintentos fallidos de autenticación.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel" style="margin-top:0.8rem;">
+            <div class="panel-header-row">
+              <div class="panel-title">
+                Detalle de conexiones por IP
+              </div>
+              <div class="panel-actions">
+                <button class="btn btn-ghost"><i class="fas fa-arrow-rotate-right"></i> Refrescar</button>
+              </div>
+            </div>
+
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>IP</th>
+                    <th>Host</th>
+                    <th>Conexiones activas</th>
+                    <th>Estado</th>
+                    <th>Última conexión</th>
+                    <th>Acción</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>192.168.10.45</td>
+                    <td>porteria-1</td>
+                    <td>4</td>
+                    <td><span class="badge badge-green"><i class="fas fa-unlock"></i> Autorizado</span></td>
+                    <td>12:41</td>
+                    <td>
+                      <button class="btn btn-ghost"><i class="fas fa-ban"></i> Bloquear</button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>192.168.10.46</td>
+                    <td>porteria-2</td>
+                    <td>2</td>
+                    <td><span class="badge badge-green"><i class="fas fa-unlock"></i> Autorizado</span></td>
+                    <td>12:39</td>
+                    <td>
+                      <button class="btn btn-ghost"><i class="fas fa-ban"></i> Bloquear</button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>181.44.22.9</td>
+                    <td>externo-desconocido</td>
+                    <td>0</td>
+                    <td><span class="badge badge-red"><i class="fas fa-circle-exclamation"></i> Bloqueado</span></td>
+                    <td>12:10</td>
+                    <td>
+                      <button class="btn btn-ghost"><i class="fas fa-unlock"></i> Desbloquear</button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>181.44.22.10</td>
+                    <td>vpn-cliente</td>
+                    <td>1</td>
+                    <td><span class="badge badge-yellow"><i class="fas fa-triangle-exclamation"></i> Sospechoso</span></td>
+                    <td>11:59</td>
+                    <td>
+                      <button class="btn btn-ghost"><i class="fas fa-ban"></i> Bloquear</button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- MOD 4: RESTRICCIONES -->
+        <section id="mod-restricciones" class="module">
+          <div class="module-header">
+            <div>
+              <div class="module-title">
+                <i class="fas fa-user-slash"></i>
+                Gestión de restricciones
+              </div>
+              <p class="module-desc">
+                Administración de personas restringidas, con motivo, tipo de restricción,
+                responsable y posibilidad de habilitar o deshabilitar desde el panel.
+              </p>
+            </div>
+            <span class="tag">Seguridad</span>
+          </div>
+
+          <div class="grid-2">
+            <div class="panel">
+              <div class="panel-header-row">
+                <div class="panel-title">Nueva restricción</div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-row">
+                  <label for="res-nombre">Persona</label>
+                  <input id="res-nombre" type="text" placeholder="Buscar por nombre o cédula" />
+                </div>
+                <div class="form-row">
+                  <label for="res-cedula">Cédula</label>
+                  <input id="res-cedula" type="text" placeholder="4.123.456" />
+                </div>
+                <div class="form-row">
+                  <label for="res-tipo">Tipo de restricción</label>
+                  <select id="res-tipo">
+                    <option>Temporal</option>
+                    <option>Permanente</option>
+                  </select>
+                </div>
+                <div class="form-row">
+                  <label for="res-responsable">Responsable</label>
+                  <input id="res-responsable" type="text" placeholder="Ej.: Jefe de seguridad" />
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-row">
+                  <label for="res-desde">Desde</label>
+                  <input id="res-desde" type="date" />
+                </div>
+                <div class="form-row">
+                  <label for="res-hasta">Hasta (si temporal)</label>
+                  <input id="res-hasta" type="date" />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <label for="res-motivo">Motivo</label>
+                <textarea id="res-motivo" placeholder="Detalle del motivo de la restricción."></textarea>
+              </div>
+
+              <div style="display:flex; justify-content:flex-end; gap:0.5rem;">
+                <button class="btn"><i class="fas fa-eraser"></i> Limpiar</button>
+                <button class="btn btn-danger"><i class="fas fa-user-lock"></i> Aplicar restricción</button>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header-row">
+                <div class="panel-title">Restricciones vigentes</div>
+                <div class="panel-actions">
+                  <button class="btn btn-ghost"><i class="fas fa-filter"></i> Filtros</button>
+                </div>
+              </div>
+
+              <div class="table-wrapper">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Persona</th>
+                      <th>Cédula</th>
+                      <th>Tipo</th>
+                      <th>Desde</th>
+                      <th>Hasta</th>
+                      <th>Responsable</th>
+                      <th>Estado</th>
+                      <th>Acción</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Juan Pérez</td>
+                      <td>3.456.789</td>
+                      <td>Temporal</td>
+                      <td>01/10/2025</td>
+                      <td>31/12/2025</td>
+                      <td>Jefe Seguridad</td>
+                      <td><span class="badge badge-red">Restringido</span></td>
+                      <td><button class="btn btn-ghost"><i class="fas fa-unlock"></i> Quitar</button></td>
+                    </tr>
+                    <tr>
+                      <td>Ana Torres</td>
+                      <td>2.345.678</td>
+                      <td>Permanente</td>
+                      <td>15/08/2025</td>
+                      <td>-</td>
+                      <td>Gerencia</td>
+                      <td><span class="badge badge-red">Restringido</span></td>
+                      <td><button class="btn btn-ghost"><i class="fas fa-file-alt"></i> Ver historial</button></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- MOD 5: TURNOS -->
+        <section id="mod-turnos" class="module">
+          <div class="module-header">
+            <div>
+              <div class="module-title">
+                <i class="fas fa-business-time"></i>
+                Programación de turnos
+              </div>
+              <p class="module-desc">
+                Asignación de turnos de ingreso con fecha, horario, portería y tipo de visita,
+                para ordenar el flujo de personas.
+              </p>
+            </div>
+            <span class="tag">Operación</span>
+          </div>
+
+          <div class="grid-2">
+            <div class="panel">
+              <div class="panel-header-row">
+                <div class="panel-title">Nuevo turno programado</div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-row">
+                  <label for="tur-nombre">Persona</label>
+                  <input id="tur-nombre" type="text" placeholder="Nombre de la persona" />
+                </div>
+                <div class="form-row">
+                  <label for="tur-cedula">Cédula</label>
+                  <input id="tur-cedula" type="text" placeholder="4.123.456" />
+                </div>
+                <div class="form-row">
+                  <label for="tur-porteria">Portería</label>
+                  <select id="tur-porteria">
+                    <option>Portería 1</option>
+                    <option>Portería 2</option>
+                    <option>Portería 3</option>
+                    <option>Portería 4</option>
+                  </select>
+                </div>
+                <div class="form-row">
+                  <label for="tur-tipo">Tipo de turno</label>
+                  <select id="tur-tipo">
+                    <option>Visita puntual</option>
+                    <option>Contratista</option>
+                    <option>Técnico</option>
+                    <option>Auditoría</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-row">
+                  <label for="tur-fecha-inicio">Fecha inicio</label>
+                  <input id="tur-fecha-inicio" type="date" />
+                </div>
+                <div class="form-row">
+                  <label for="tur-fecha-fin">Fecha fin</label>
+                  <input id="tur-fecha-fin" type="date" />
+                </div>
+                <div class="form-row">
+                  <label for="tur-hora-inicio">Hora inicio</label>
+                  <input id="tur-hora-inicio" type="time" />
+                </div>
+                <div class="form-row">
+                  <label for="tur-hora-fin">Hora fin</label>
+                  <input id="tur-hora-fin" type="time" />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <label for="tur-notas">Notas del turno</label>
+                <textarea id="tur-notas" placeholder="Detalle del trabajo, herramientas a ingresar, etc."></textarea>
+              </div>
+
+              <div style="display:flex; justify-content:flex-end; gap:0.5rem;">
+                <button class="btn"><i class="fas fa-eraser"></i> Limpiar</button>
+                <button class="btn btn-primary"><i class="fas fa-calendar-plus"></i> Programar turno</button>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header-row">
+                <div class="panel-title">Turnos programados</div>
+                <div class="panel-actions">
+                  <button class="btn btn-ghost"><i class="fas fa-filter"></i> Filtros</button>
+                </div>
+              </div>
+
+              <div class="table-wrapper">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Persona</th>
+                      <th>Portería</th>
+                      <th>Tipo</th>
+                      <th>Inicio</th>
+                      <th>Fin</th>
+                      <th>Estado</th>
+                      <th>Acciones</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Carlos Méndez</td>
+                      <td>1</td>
+                      <td>Contratista</td>
+                      <td>10/12 · 08:00</td>
+                      <td>10/12 · 12:00</td>
+                      <td><span class="badge badge-green">Confirmado</span></td>
+                      <td>
+                        <button class="btn btn-ghost"><i class="fas fa-pen"></i> Editar</button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>Equipo Aud. Externa</td>
+                      <td>3</td>
+                      <td>Auditoría</td>
+                      <td>11/12 · 09:00</td>
+                      <td>11/12 · 17:00</td>
+                      <td><span class="badge badge-yellow">Pendiente</span></td>
+                      <td>
+                        <button class="btn btn-ghost"><i class="fas fa-calendar-xmark"></i> Cancelar</button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+        <!-- MOD 6: REPORTES -->
+        <section id="mod-reportes" class="module">
+          <div class="module-header">
+            <div>
+              <div class="module-title">
+                <i class="fas fa-chart-line"></i>
+                Módulo de reportes
+              </div>
+              <p class="module-desc">
+                Consultas avanzadas sobre el historial de ingresos y salidas, con filtros múltiples
+                y selección de columnas visibles para exportar a Excel.
+              </p>
+            </div>
+            <span class="tag">Auditoría</span>
+          </div>
+
+          <div class="grid-2">
+            <div class="panel">
+              <div class="panel-header-row">
+                <div class="panel-title">Filtros de búsqueda</div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-row">
+                  <label for="rep-cedula">Cédula</label>
+                  <input id="rep-cedula" type="text" placeholder="4.123.456" />
+                </div>
+                <div class="form-row">
+                  <label for="rep-nombre">Nombre / Apellido</label>
+                  <input id="rep-nombre" type="text" placeholder="Buscar por nombre y apellido" />
+                </div>
+                <div class="form-row">
+                  <label for="rep-empresa">Empresa</label>
+                  <input id="rep-empresa" type="text" placeholder="Proveedor X, Servicio Y..." />
+                </div>
+                <div class="form-row">
+                  <label for="rep-porteria">Portería</label>
+                  <select id="rep-porteria">
+                    <option>Todas</option>
+                    <option>Portería 1</option>
+                    <option>Portería 2</option>
+                    <option>Portería 3</option>
+                    <option>Portería 4</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-row">
+                  <label for="rep-tipo">Tipo</label>
+                  <select id="rep-tipo">
+                    <option>Entrada y salida</option>
+                    <option>Solo entradas</option>
+                    <option>Solo salidas</option>
+                  </select>
+                </div>
+                <div class="form-row">
+                  <label for="rep-estado">Estado de visita</label>
+                  <select id="rep-estado">
+                    <option>Todos</option>
+                    <option>Finalizado</option>
+                    <option>En planta</option>
+                    <option>Regularizado</option>
+                  </select>
+                </div>
+                <div class="form-row">
+                  <label for="rep-desde">Desde</label>
+                  <input id="rep-desde" type="date" />
+                </div>
+                <div class="form-row">
+                  <label for="rep-hasta">Hasta</label>
+                  <input id="rep-hasta" type="date" />
+                </div>
+              </div>
+
+              <div style="display:flex; justify-content:flex-end; gap:0.5rem;">
+                <button class="btn"><i class="fas fa-eraser"></i> Limpiar</button>
+                <button class="btn btn-primary"><i class="fas fa-magnifying-glass"></i> Buscar</button>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header-row">
+                <div class="panel-title">Columnas visibles</div>
+              </div>
+              <p style="font-size:0.78rem; color:var(--muted); margin-bottom:0.4rem;">
+                Seleccioná qué columnas querés ver en el resultado y en la exportación a Excel.
+              </p>
+              <div class="checklist">
+                <label><input type="checkbox" checked /> Nombre y apellido</label>
+                <label><input type="checkbox" checked /> Empresa</label>
+                <label><input type="checkbox" checked /> Tipo (entrada/salida)</label>
+                <label><input type="checkbox" checked /> Fecha y hora</label>
+                <label><input type="checkbox" /> Portería</label>
+                <label><input type="checkbox" /> Área</label>
+                <label><input type="checkbox" /> Estado</label>
+                <label><input type="checkbox" /> Correo</label>
+                <label><input type="checkbox" /> Teléfono</label>
+                <label><input type="checkbox" /> Ubicación</label>
+              </div>
+
+              <div style="margin-top:0.7rem; display:flex; justify-content:flex-end; gap:0.5rem;">
+                <button class="btn btn-primary"><i class="fas fa-file-excel"></i> Exportar a Excel</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel" style="margin-top:0.8rem;">
+            <div class="panel-header-row">
+              <div class="panel-title">Resultado de la búsqueda</div>
+            </div>
+
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Fecha</th>
+                    <th>Persona</th>
+                    <th>Empresa</th>
+                    <th>Tipo</th>
+                    <th>Portería</th>
+                    <th>Estado</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>10/12/2025 08:15</td>
+                    <td>Juan López</td>
+                    <td>Proveedor X</td>
+                    <td>Entrada</td>
+                    <td>1</td>
+                    <td><span class="badge">En planta</span></td>
+                  </tr>
+                  <tr>
+                    <td>10/12/2025 09:30</td>
+                    <td>María Silva</td>
+                    <td>Servicio Y</td>
+                    <td>Entrada</td>
+                    <td>2</td>
+                    <td><span class="badge">En planta</span></td>
+                  </tr>
+                  <tr>
+                    <td>09/12/2025 17:05</td>
+                    <td>Carlos Méndez</td>
+                    <td>Contratista</td>
+                    <td>Salida</td>
+                    <td>1</td>
+                    <td><span class="badge badge-green">Finalizado</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- MOD 7: ROLES -->
+        <section id="mod-roles" class="module">
+          <div class="module-header">
+            <div>
+              <div class="module-title">
+                <i class="fas fa-user-gear"></i>
+                Control de roles y permisos
+              </div>
+              <p class="module-desc">
+                Gestión de usuarios y asignación de permisos por módulo:
+                portero, supervisor, seguridad, administrador, etc.
+              </p>
+            </div>
+            <span class="tag">Usuarios</span>
+          </div>
+
+          <div class="grid-2">
+            <div class="panel">
+              <div class="panel-header-row">
+                <div class="panel-title">Roles disponibles</div>
+              </div>
+
+              <div class="grid-2">
+                <div>
+                  <label>Portero</label>
+                  <div class="checklist" style="margin-top:0.25rem;">
+                    <label><input type="checkbox" checked /> Ver módulo ingreso / salida</label>
+                    <label><input type="checkbox" checked /> Registrar ingresos</label>
+                    <label><input type="checkbox" checked /> Registrar salidas</label>
+                    <label><input type="checkbox" /> Ver reportes</label>
+                  </div>
+                </div>
+                <div>
+                  <label>Supervisor</label>
+                  <div class="checklist" style="margin-top:0.25rem;">
+                    <label><input type="checkbox" checked /> Ver registros</label>
+                    <label><input type="checkbox" checked /> Regularizar visitas</label>
+                    <label><input type="checkbox" /> Modificar restricciones</label>
+                    <label><input type="checkbox" checked /> Ver reportes</label>
+                  </div>
+                </div>
+                <div>
+                  <label>Seguridad</label>
+                  <div class="checklist" style="margin-top:0.25rem;">
+                    <label><input type="checkbox" checked /> Ver módulo IPs</label>
+                    <label><input type="checkbox" checked /> Bloquear / desbloquear IPs</label>
+                    <label><input type="checkbox" checked /> Gestionar restricciones</label>
+                    <label><input type="checkbox" /> Programar turnos</label>
+                  </div>
+                </div>
+                <div>
+                  <label>Administrador</label>
+                  <div class="checklist" style="margin-top:0.25rem;">
+                    <label><input type="checkbox" checked /> Gestionar usuarios</label>
+                    <label><input type="checkbox" checked /> Configurar roles</label>
+                    <label><input type="checkbox" checked /> Acceso a todos los módulos</label>
+                    <label><input type="checkbox" /> Acceso solo lectura global</label>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header-row">
+                <div class="panel-title">Usuarios del sistema</div>
+                <div class="panel-actions">
+                  <button class="btn btn-ghost"><i class="fas fa-user-plus"></i> Nuevo usuario</button>
+                </div>
+              </div>
+
+              <div class="table-wrapper">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Usuario</th>
+                      <th>Nombre</th>
+                      <th>Rol</th>
+                      <th>Portería</th>
+                      <th>Estado</th>
+                      <th>Acciones</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>porteria1</td>
+                      <td>Guardia Portería 1</td>
+                      <td>Portero</td>
+                      <td>1</td>
+                      <td><span class="badge badge-green">Activo</span></td>
+                      <td>
+                        <button class="btn btn-ghost"><i class="fas fa-pen"></i> Editar</button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>seguridad</td>
+                      <td>Equipo Seguridad</td>
+                      <td>Seguridad</td>
+                      <td>-</td>
+                      <td><span class="badge badge-green">Activo</span></td>
+                      <td>
+                        <button class="btn btn-ghost"><i class="fas fa-pen"></i> Editar</button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>admin</td>
+                      <td>Administrador INPET</td>
+                      <td>Administrador</td>
+                      <td>-</td>
+                      <td><span class="badge">Solo lectura</span></td>
+                      <td>
+                        <button class="btn btn-ghost"><i class="fas fa-pen"></i> Editar</button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- MOD 7: REGULARIZACIONES -->
+        <section id="mod-regularizaciones" class="module">
+          <div class="module-header">
+            <div>
+              <div class="module-title">
+                <i class="fas fa-clipboard-check"></i>
+                Regularización de visitas
+              </div>
+              <p class="module-desc">
+                Registro retroactivo de entradas o salidas que no se hicieron correctamente,
+                con motivo y horarios corregidos.
+              </p>
+            </div>
+            <span class="tag">Correcciones</span>
+          </div>
+
+          <div class="grid-2">
+            <div class="panel">
+              <div class="panel-header-row">
+                <div class="panel-title">Nueva regularización</div>
+              </div>
+
+              <div class="form-row">
+                <label for="reg-buscar">Buscar visita a regularizar</label>
+                <input id="reg-buscar" type="text" placeholder="Buscar por nombre, cédula o fecha" />
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-row">
+                  <label for="reg-tipo">Tipo de regularización</label>
+                  <select id="reg-tipo">
+                    <option>Entrada no registrada</option>
+                    <option>Salida no registrada</option>
+                    <option>Entrada y salida</option>
+                  </select>
+                </div>
+                <div class="form-row">
+                  <label for="reg-usuario">Usuario que regulariza</label>
+                  <input id="reg-usuario" type="text" placeholder="Usuario sistema / supervisor" />
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-row">
+                  <label for="reg-fecha-entrada">Fecha/hora entrada correcta</label>
+                  <input id="reg-fecha-entrada" type="datetime-local" />
+                </div>
+                <div class="form-row">
+                  <label for="reg-fecha-salida">Fecha/hora salida correcta</label>
+                  <input id="reg-fecha-salida" type="datetime-local" />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <label for="reg-motivo">Motivo de la regularización</label>
+                <textarea id="reg-motivo" placeholder="Ej.: salida no registrada por cambio de guardia, error humano, etc."></textarea>
+              </div>
+
+              <div style="display:flex; justify-content:flex-end; gap:0.5rem;">
+                <button class="btn"><i class="fas fa-eraser"></i> Limpiar</button>
+                <button class="btn btn-primary"><i class="fas fa-check-circle"></i> Guardar regularización</button>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header-row">
+                <div class="panel-title">Historial de regularizaciones</div>
+              </div>
+
+              <div class="table-wrapper">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Fecha</th>
+                      <th>Persona</th>
+                      <th>Tipo</th>
+                      <th>Usuario</th>
+                      <th>Motivo</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>09/12/2025 18:10</td>
+                      <td>Juan López</td>
+                      <td>Salida no registrada</td>
+                      <td>supervisor1</td>
+                      <td>Olvido de registrar salida al final de turno.</td>
+                    </tr>
+                    <tr>
+                      <td>08/12/2025 12:30</td>
+                      <td>María Silva</td>
+                      <td>Entrada y salida</td>
+                      <td>porteria2</td>
+                      <td>Cambio de guardia sin registro en sistema.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+</div>
+
+
+  <!-- Tu JS separado -->
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

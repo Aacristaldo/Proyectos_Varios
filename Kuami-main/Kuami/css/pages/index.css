@@ -1,0 +1,266 @@
+:root{
+  /* Base (verde) */
+  --pri:#14532d;          /* verde bosque (principal) */
+  --pri-2:#166534;        /* hover/second */
+  --acc:#84cc16;          /* acento lima suave (detalles, badges) */
+
+  /* Neutros */
+  --ink:#0f172a;          /* texto principal (gris-azul muy oscuro) */
+  --muted:#475569;        /* texto secundario */
+  --soft:#f1f5f3;         /* fondo suave verdoso */
+  --card:#ffffff;         /* tarjetas */
+  --border:#e2e8f0;       /* bordes */
+
+  /* Estados */
+  --ok:#22c55e;           /* éxito */
+  --warn:#f59e0b;         /* advertencia */
+  --danger:#ef4444;       /* error */
+}
+
+html{scroll-padding-top:84px}
+body{
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,'Helvetica Neue',Arial,sans-serif;
+  color:var(--ink);
+  background:linear-gradient(180deg, var(--soft), #fff 45%);
+}
+
+/* NAV */
+.navbar{
+  backdrop-filter:saturate(180%) blur(10px);
+  background:rgba(4, 115, 37, 0.564);
+  border-bottom:1px solid rgba(226,232,240,.6);
+}
+.navbar.scrolled{
+  box-shadow:0 10px 30px rgba(2,6,23,.10);
+  background:rgba(55, 153, 71, 0.9);
+}
+.navbar .nav-link{
+  font-weight:650;
+  color:var(--ink);
+  border-radius:999px;
+  padding:.45rem .85rem;
+  transition:transform .18s ease, box-shadow .18s ease, background-color .18s ease, color .18s ease;
+  position:relative;
+}
+.navbar .nav-link:hover{
+  background:rgba(20,83,45,.10);
+  color:var(--pri);
+  transform:translateY(-1px);
+}
+.navbar .nav-link::after{
+  content:"";
+  position:absolute;
+  left:14px; right:14px; bottom:6px;
+  height:2px; border-radius:999px;
+  background:linear-gradient(90deg, var(--pri), var(--acc));
+  transform:scaleX(0);
+  transform-origin:left;
+  transition:transform .18s ease;
+  opacity:.95;
+}
+.navbar .nav-link:hover::after{ transform:scaleX(1); }
+.navbar .nav-link.active{
+  background:rgba(20,83,45,.12);
+  color:var(--pri);
+}
+.navbar .nav-link.active::after{ transform:scaleX(1); }
+
+/* Toggler visible */
+.navbar .navbar-toggler{ border-color: rgba(15,23,42,.18); }
+.navbar .navbar-toggler-icon{ filter: invert(.2); }
+
+/* Botones */
+.btn-pri{
+  background:linear-gradient(180deg, var(--pri), #0f3d23);
+  border:1px solid rgba(20,83,45,.55);
+  color:#ffffffb3;
+}
+.btn-pri:hover{
+  background:linear-gradient(180deg, var(--pri-2), #0f3d23);
+  border-color:rgba(20,83,45,.75);
+  transform:translateY(-1px);
+  box-shadow:0 12px 26px rgba(20,83,45,.22);
+}
+.btn-ghost{
+  border:1px solid rgba(20,83,45,.35);
+  color:var(--pri);
+  background:rgba(255,255,255,.65);
+}
+.btn-ghost:hover{
+  background:rgba(20,83,45,.08);
+  border-color:rgba(20,83,45,.55);
+  color:var(--pri);
+}
+
+/* HERO */
+.hero{
+  position:relative;
+  min-height:82vh;
+  display:grid;
+  place-items:center;
+  background-image:
+    linear-gradient(0deg, rgba(15,23,42,.55), rgba(15,23,42,.35)),
+    url('../../assets/productos/img01.jpg');
+  background-repeat:no-repeat;
+  background-size:cover;
+  background-position:center 35%;
+  background-attachment:scroll;
+}
+@media (min-width: 992px){
+  .hero{ background-position:center center; background-attachment:fixed; }
+}
+.hero .card{
+  backdrop-filter: blur(10px);
+  background: rgba(20,83,45,.22);
+  border:1px solid rgba(255,255,255,.18);
+  color:#fff;
+}
+.hero .card h1,.hero .card p,.hero .card .small{ color:#fff!important; }
+.hero .card .text-muted{ color:rgba(255,255,255,.85)!important; }
+
+section{padding:72px 0}
+.section-title{font-weight:850}
+
+/* Cards productos */
+.product-card{
+  background:var(--card);
+  border:1px solid rgba(226,232,240,.75);
+  transition:transform .25s ease, box-shadow .25s ease;
+}
+.product-card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 18px 45px rgba(2,6,23,.12);
+}
+.product-card img{
+  aspect-ratio:1/1;
+  object-fit:cover;
+  border-top-left-radius:.75rem;
+  border-top-right-radius:.75rem;
+}
+.price{
+  font-weight:850;
+  color:var(--pri);
+}
+.filter-pill.active{
+  background:rgba(20,83,45,.10)!important;
+  border-color:rgba(20,83,45,.35)!important;
+  color:var(--pri)!important;
+}
+
+/* Promos */
+.promo{
+  border:1px solid rgba(226,232,240,.7);
+  background:linear-gradient(180deg,#fff, rgba(132,204,22,.08));
+}
+.badge-save{ background:var(--acc); color:#17310f; }
+
+/* Instagram imgs */
+.ig-img{
+  aspect-ratio:1/1;
+  object-fit:cover;
+  border-radius:1rem;
+  transition:transform .2s;
+}
+.ig-img:hover{ transform:scale(1.02); }
+
+/* Contacto */
+.contact-card{
+  border:1px solid rgba(226,232,240,.8);
+  box-shadow:0 14px 35px rgba(2,6,23,.10);
+}
+
+/* Footer */
+footer{
+  background:linear-gradient(180deg, #052e16, #041f11);
+  color:rgba(255,255,255,.75);
+}
+footer a{ color:rgba(255,255,255,.9); }
+
+/* FAB WhatsApp */
+.wa-fab{
+  position:fixed; right:16px; bottom:16px;
+  width:56px; height:56px; border-radius:50%;
+  display:grid; place-items:center;
+  background:#22c55e; color:#fff;
+  box-shadow:0 10px 22px rgba(2,6,23,.22);
+  z-index:1080;
+}
+.wa-fab:hover{ opacity:.92 }
+
+/* Accesibilidad: focus */
+.navbar .nav-link:focus-visible,
+.navbar .btn:focus-visible,
+.btn:focus-visible{
+  outline:none;
+  box-shadow:0 0 0 .25rem rgba(132,204,22,.25);
+}
+@media (prefers-reduced-motion: reduce){
+  .navbar .nav-link,
+  .navbar .btn,
+  .navbar .nav-link::after,
+  .product-card,
+  .ig-img{ transition:none !important; }
+}
+
+.btn-outline-primary{
+  --bs-btn-color: var(--pri);
+  --bs-btn-border-color: rgba(20,83,45,.35);
+  --bs-btn-hover-bg: rgba(20,83,45,.10);
+  --bs-btn-hover-border-color: rgba(20,83,45,.55);
+  --bs-btn-hover-color: var(--pri);
+  --bs-btn-active-bg: rgba(20,83,45,.14);
+  --bs-btn-active-border-color: rgba(20,83,45,.60);
+}
+
+.text-secondary{ color: var(--muted)!important; }
+
+/* Botón tipo tile */
+/* Botón base tipo tile (ambos iguales) */
+.btn-tile{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 22px;
+  border-radius: 14px;
+  font-weight: 600;
+  font-size: 1rem;
+  text-decoration: none;
+  min-width: 200px;
+  justify-content: center;
+  transition: all .25s ease;
+}
+
+/* Icono del tile */
+.btn-tile .tile-icon{
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  font-size: 1.3rem;
+}
+
+/* BOTÓN PRODUCTOS */
+.btn-pri{
+  background: linear-gradient(180deg,#1e7f4f,#145c39);
+  color: #fff;
+}
+.btn-pri .tile-icon{
+  background: rgba(255,255,255,.15);
+}
+
+/* BOTÓN INSTAGRAM */
+.btn-ig{
+  background: linear-gradient(135deg,#F58529,#DD2A7B,#8134AF);
+  color: #fff !important;
+}
+.btn-ig .tile-icon{
+  background: rgba(255,255,255,.2);
+}
+
+/* Hover elegante */
+.btn-tile:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(0,0,0,.25);
+  color: #fff;
+}

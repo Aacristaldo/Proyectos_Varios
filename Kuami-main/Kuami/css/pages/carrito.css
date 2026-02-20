@@ -1,0 +1,32 @@
+:root{ --pri:#0a4c8b; --sec:#ef476f }
+
+body{
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,'Helvetica Neue',Arial,sans-serif
+}
+
+.navbar{ backdrop-filter:saturate(180%) blur(10px) }
+
+.navbar.scrolled{
+  box-shadow:0 6px 24px rgba(0,0,0,.08);
+  background:#ffffffd6
+}
+
+.cart-count{
+  background:#dc3545;
+  color:#fff;
+  border-radius:999px;
+  font-size:.7rem;
+  line-height:1;
+  padding:.20rem .38rem;
+  min-width:20px;
+  text-align:center
+}
+
+.thumb{
+  width:64px;
+  height:64px;
+  object-fit:cover;
+  border-radius:.5rem
+}
+
+.price{ font-weight:800; color:var(--sec) }
