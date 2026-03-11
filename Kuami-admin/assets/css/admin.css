@@ -1,0 +1,354 @@
+:root{
+  --bg: #0b1220;
+  --panel: #0f1a2f;
+  --panel2:#101a30;
+  --text: #eef2ff;
+  --muted:#aab4c8;
+  --line: rgba(255,255,255,.10);
+  --shadow: 0 18px 55px rgba(0,0,0,.35);
+
+  --brand1:#1fd37a;
+  --brand2:#1aa865;
+}
+
+*{ box-sizing: border-box; }
+body{
+  background: radial-gradient(1200px 800px at 20% -10%, rgba(31,211,122,.18), transparent 60%),
+              radial-gradient(1200px 800px at 90% 0%, rgba(26,168,101,.12), transparent 60%),
+              var(--bg);
+  color: var(--text);
+}
+
+.app{ min-height: 100vh; }
+
+.sidebar{
+  width: 280px;
+  background: linear-gradient(180deg, rgba(16,26,48,.92), rgba(15,26,47,.92));
+  border-right: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar__brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding: 14px 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand__logo{
+  width: 42px; height: 42px;
+  border-radius: 12px;
+  display:grid; place-items:center;
+  background: linear-gradient(135deg, rgba(31,211,122,.25), rgba(26,168,101,.15));
+  border: 1px solid rgba(31,211,122,.25);
+}
+.brand__logo i{ font-size: 20px; color: #d7ffe8; }
+
+.brand__title{ font-weight: 800; letter-spacing: .3px; line-height: 1.1; }
+.brand__subtitle{ font-size: 12px; color: var(--muted); }
+
+.sidebar__toggle{ border-color: rgba(255,255,255,.25) !important; }
+
+.sidebar__nav{
+  padding: 12px;
+  display:flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow:auto;
+}
+
+.navlink{
+  display:flex;
+  align-items:center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  color: rgba(238,242,255,.92);
+  text-decoration: none;
+  border: 1px solid transparent;
+}
+.navlink i{ font-size: 18px; opacity: .95; }
+.navlink span{ font-weight: 600; }
+.navlink:hover{
+  background: rgba(255,255,255,.05);
+  border-color: rgba(255,255,255,.08);
+}
+.navlink.active{
+  background: linear-gradient(135deg, rgba(31,211,122,.18), rgba(26,168,101,.10));
+  border-color: rgba(31,211,122,.20);
+}
+
+.sidebar__sep{
+  height: 1px;
+  background: var(--line);
+  margin: 10px 0 6px;
+}
+
+.sidebar__footer{
+  padding: 10px 12px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+}
+
+/* collapsed */
+body.sidebar-collapsed .sidebar{ width: 86px; }
+body.sidebar-collapsed .brand__text,
+body.sidebar-collapsed .navlink span,
+body.sidebar-collapsed #badgePedidos{
+  display:none !important;
+}
+body.sidebar-collapsed .sidebar__brand{ justify-content: center; }
+body.sidebar-collapsed .sidebar__toggle{ margin-left: 0 !important; }
+body.sidebar-collapsed .navlink{ justify-content: center; }
+body.sidebar-collapsed .navlink i{ font-size: 20px; }
+
+/* main */
+.main{
+  display:flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.topbar{
+  background: rgba(255,255,255,.06);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(10px);
+  padding: 12px 14px;
+  display:flex;
+  align-items:center;
+  justify-content: space-between;
+  gap: 12px;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+#pageTitle{
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: .2px;
+}
+
+.topbar__search{ width: min(520px, 55vw); }
+
+.content{
+  padding: 16px;
+}
+
+/* cards */
+.card{
+  background: rgba(16,26,48,.78);
+  border: 1px solid rgba(255,255,255,.08);
+  box-shadow: var(--shadow);
+  color: var(--text);
+}
+.card-header{
+  background: rgba(255,255,255,.04);
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+
+.kpi .kpi__value{
+  font-size: 30px;
+  font-weight: 900;
+  letter-spacing: .3px;
+}
+.kpi__icon{
+  width: 44px; height: 44px;
+  border-radius: 14px;
+  display:grid; place-items:center;
+  background: rgba(31,211,122,.12);
+  border: 1px solid rgba(31,211,122,.18);
+}
+.kpi__icon i{ font-size: 20px; color: #d7ffe8; }
+
+/* tables */
+.table{ color: rgba(238,242,255,.92); }
+.table thead th{
+  color: rgba(238,242,255,.78);
+  border-color: rgba(255,255,255,.10) !important;
+}
+.table td, .table th{
+  border-color: rgba(255,255,255,.08) !important;
+}
+.table-light{
+  --bs-table-bg: rgba(255,255,255,.04);
+  --bs-table-color: rgba(238,242,255,.92);
+}
+.badge{ font-weight: 700; }
+
+/* expand row area */
+.expand-area{
+  background: rgba(255,255,255,.03);
+  border: 1px dashed rgba(255,255,255,.12);
+  border-radius: 12px;
+  padding: 10px;
+}
+
+/* small product image */
+.prod-img{
+  width: 54px;
+  height: 40px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.06);
+}
+
+/* mobile sidebar overlay behavior */
+@media (max-width: 991.98px){
+  .sidebar{
+    position: fixed;
+    left: -320px;
+    z-index: 100;
+    transition: left .18s ease;
+  }
+  body.sidebar-open .sidebar{ left: 0; }
+  .topbar__search{ width: 58vw; }
+}
+
+
+/* =========================================================
+   FIX: Tablas + Modales en tema oscuro (texto blanco)
+   Pegar al FINAL de assets/css/admin.css
+   ========================================================= */
+
+/* ---------- TABLAS (Bootstrap) ---------- */
+/* Evita fondo blanco por variables de Bootstrap */
+.table{
+  --bs-table-bg: transparent !important;
+  --bs-table-color: rgba(238,242,255,.92) !important;
+  --bs-table-border-color: rgba(255,255,255,.10) !important;
+
+  --bs-table-striped-bg: rgba(255,255,255,.04) !important;
+  --bs-table-striped-color: rgba(238,242,255,.92) !important;
+
+  --bs-table-hover-bg: rgba(255,255,255,.06) !important;
+  --bs-table-hover-color: rgba(238,242,255,.92) !important;
+
+  color: rgba(238,242,255,.92) !important;
+}
+
+/* Fuerza celdas sin background blanco */
+.table > :not(caption) > * > *{
+  background-color: transparent !important;
+  color: inherit !important;
+  border-color: rgba(255,255,255,.10) !important;
+}
+
+/* Thead estilo oscuro (tu thead ya usa table-light; lo adaptamos) */
+.table-light{
+  --bs-table-bg: rgba(255,255,255,.04) !important;
+  --bs-table-color: rgba(238,242,255,.92) !important;
+}
+
+/* ---------- MODALES (Bootstrap) ---------- */
+.modal-content{
+  background: rgba(16,26,48,.96) !important;
+  color: rgba(238,242,255,.92) !important;
+  border: 1px solid rgba(255,255,255,.12) !important;
+  box-shadow: var(--shadow);
+}
+
+.modal-header,
+.modal-footer{
+  border-color: rgba(255,255,255,.10) !important;
+}
+
+/* Botón X blanco */
+.modal .btn-close{
+  filter: invert(1) grayscale(100%);
+  opacity: .85;
+}
+.modal .btn-close:hover{ opacity: 1; }
+
+/* Labels y textos dentro del modal */
+.modal .modal-title,
+.modal .form-label,
+.modal .form-check-label{
+  color: rgba(238,242,255,.92) !important;
+}
+
+/* Inputs / selects en modo oscuro */
+.modal .form-control,
+.modal .form-select,
+.modal .input-group-text{
+  background-color: rgba(255,255,255,.06) !important;
+  color: rgba(238,242,255,.92) !important;
+  border-color: rgba(255,255,255,.14) !important;
+}
+
+.modal .form-control::placeholder{
+  color: rgba(170,180,200,.70) !important;
+}
+
+/* Focus */
+.modal .form-control:focus,
+.modal .form-select:focus{
+  border-color: rgba(31,211,122,.40) !important;
+  box-shadow: 0 0 0 .2rem rgba(31,211,122,.18) !important;
+}
+
+/* Alert del modal (info) en oscuro */
+.modal .alert-info{
+  background: rgba(31,211,122,.10) !important;
+  border-color: rgba(31,211,122,.18) !important;
+  color: rgba(238,242,255,.90) !important;
+}
+
+/* =========================================================
+   FIX: Opciones de <select> (dropdown) en oscuro
+   Pegar al FINAL de assets/css/admin.css
+   ========================================================= */
+
+/* El control ya está oscuro; esto fuerza el menú de opciones */
+.modal select.form-select option,
+select.form-select option{
+  background-color: #0f1a2f !important;  /* oscuro */
+  color: rgba(238,242,255,.92) !important; /* blanco */
+}
+
+/* Si usás optgroup */
+.modal select.form-select optgroup,
+select.form-select optgroup{
+  background-color: #0f1a2f !important;
+  color: rgba(238,242,255,.92) !important;
+}
+
+/* Opcional: cuando una opción está seleccionada */
+.modal select.form-select option:checked,
+select.form-select option:checked{
+  background-color: rgba(31,211,122,.18) !important;
+  color: rgba(238,242,255,.92) !important;
+}
+
+/* =========================================================
+   FIX: Títulos KPI muy oscuros (Pedidos hoy, Pendientes, etc.)
+   Pegar al FINAL de assets/css/admin.css
+   ========================================================= */
+
+/* En tus KPI usás <div class="text-muted">, lo aclaramos en cards */
+.kpi .text-muted,
+.card .text-muted{
+  color: rgba(220,228,245,.78) !important; /* más claro que el muted actual */
+}
+
+/* Si querés que el título sea aún más visible dentro de KPI */
+.kpi .text-muted{
+  font-weight: 600;
+  letter-spacing: .2px;
+}
+
+/* Asegura que el valor grande siempre destaque */
+.kpi .kpi__value{
+  color: rgba(238,242,255,.96) !important;
+}
+
+#toolsFrame{
+  overflow: hidden !important;
+}

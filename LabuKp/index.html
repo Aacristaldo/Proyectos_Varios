@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LabuKP | LKP</title>
+  <meta name="description" content="LabuKP (LKP) conecta clientes con profesionales para servicios del día a día." />
+
+  <!-- Bootstrap -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root{
+      --bg:#fff;
+      --ink:#000;
+      --muted:#5c5c5c;
+      --line:#e6e6e6;
+      --blue:#1d4ed8;          /* SOLO para el botón Registrarse */
+      --blueHover:#1e40af;
+      --max:1120px;
+      --r:14px;
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      color:var(--ink);
+      background:var(--bg);
+      line-height:1.3;
+    }
+
+    a{ color:inherit; text-decoration:none; }
+    .wrap{ max-width:var(--max); margin:0 auto; padding:0 20px; }
+
+    /* Top nav (Uber-like) - NEGRO */
+    header{
+      position:sticky; top:0; z-index:50;
+      background:#000;
+      border-bottom:1px solid #111;
+    }
+    .nav{
+      height:64px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+    }
+
+    .left{
+      display:flex; align-items:center; gap:18px;
+      min-width: 260px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      font-weight:800;
+      letter-spacing:.2px;
+      color:#fff;
+    }
+    .brand img{
+      width:38px;
+      height:38px;
+      border-radius:8px;
+      object-fit:contain;
+      background:transparent; /* sin caja blanca */
+      border:none;
+      display:block;
+    }
+
+    .menu{
+      display:flex; align-items:center; gap:14px;
+      color:#fff;
+      font-size:14px;
+    }
+    .menu a{
+      padding:8px 10px;
+      border-radius:999px;
+    }
+    .menu a:hover{ background:#111; }
+
+    .right{
+      display:flex; align-items:center; gap:10px;
+    }
+
+    /* Botón base (tu estilo, encima de Bootstrap) */
+    .btn{
+      height:36px;
+      padding:0 14px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background:#fff;
+      font-weight:700;
+      font-size:14px;
+      cursor:pointer;
+    }
+    .btn:hover{ background:#f6f6f6; }
+
+    /* Hover negativo SOLO donde lo pediste (Solicitar / Soy profesional) */
+    .btn.invertHover:hover{
+      background:#000;
+      color:#fff;
+      border-color:#000;
+    }
+
+    /* Botones del NAV (sobre fondo negro) */
+    .btn.navBtn{
+      background:transparent;
+      color:#fff;
+      border-color:rgba(255,255,255,.28);
+    }
+    .btn.navBtn:hover{
+      background:#fff;
+      color:#000;
+      border-color:#fff;
+    }
+
+    .btn.blue{
+      background:var(--blue);
+      border-color:var(--blue);
+      color:#fff;
+    }
+    .btn.blue:hover{
+      background:var(--blueHover);
+      border-color:var(--blueHover);
+    }
+
+    /* Mobile */
+    .hamb{
+      display:none;
+      height:36px; width:44px;
+      border-radius:12px;
+      border:1px solid rgba(255,255,255,.28);
+      background:#000;
+      cursor:pointer;
+      align-items:center; justify-content:center;
+    }
+    .hamb span{ width:18px; height:2px; background:#fff; position:relative; display:block; }
+    .hamb span::before,.hamb span::after{
+      content:""; width:18px; height:2px; background:#fff; position:absolute; left:0;
+    }
+    .hamb span::before{ top:-6px; }
+    .hamb span::after{ top:6px; }
+
+    @media (max-width: 920px){
+      .menu{ display:none; }
+      .hamb{ display:inline-flex; }
+      .left{ min-width:auto; }
+    }
+
+    /* Sections */
+    .section{
+      padding:48px 0;
+      border-bottom:1px solid var(--line);
+    }
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:38px;
+      align-items:center;
+    }
+    .grid.reverse{ grid-template-columns: 1fr 1fr; }
+    .grid.reverse .media{ order:1; }
+    .grid.reverse .copy{ order:2; }
+
+    /* Título (estilo label similar a .media) */
+    h1{
+      margin:0 0 12px;
+      font-size: clamp(34px, 4vw, 56px);
+      letter-spacing:.3px;
+      font-weight:800;
+      text-transform:uppercase;
+      line-height:1.05;
+      color:#000;
+    }
+    h2{
+      margin:0 0 10px;
+      font-size: clamp(24px, 2.6vw, 34px);
+      letter-spacing:-.4px;
+      line-height:1.1;
+    }
+    p{
+      margin:0;
+      color:var(--muted);
+      font-size:16px;
+      max-width:60ch;
+    }
+    .actions{
+      display:flex; gap:12px; flex-wrap:wrap;
+      margin-top:18px;
+    }
+    .link{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      font-weight:700;
+      font-size:14px;
+      padding:10px 0;
+      color:#000;
+      border-bottom:1px solid transparent;
+    }
+    .link:hover{ border-bottom-color:#000; }
+
+    /* ✅ Media con imágenes */
+    .media{
+      border-radius:18px;
+      overflow:hidden;
+      background:#f3f3f3;
+      min-height:340px;
+    }
+    .media img{
+      width:100%;
+      height:100%;
+      display:block;
+      object-fit:cover;      /* Uber-like */
+      object-position:center;
+    }
+
+    @media (max-width: 920px){
+      .grid{ grid-template-columns: 1fr; gap:18px; }
+      .media{ min-height: 240px; }
+      .grid.reverse .media, .grid.reverse .copy{ order:unset; }
+      .section{ padding:36px 0; }
+    }
+
+    /* FAQ */
+    details{
+      border-top:1px solid var(--line);
+      padding:14px 0;
+    }
+    details:last-child{ border-bottom:1px solid var(--line); }
+    summary{
+      cursor:pointer;
+      list-style:none;
+      display:flex; justify-content:space-between; align-items:center;
+      gap:12px;
+      font-weight:800;
+      font-size:15px;
+    }
+    summary::-webkit-details-marker{ display:none; }
+    .ans{
+      margin-top:10px;
+      color:var(--muted);
+      font-size:15px;
+      max-width:70ch;
+    }
+
+    footer{
+      padding:26px 0 34px;
+      color:var(--muted);
+      font-size:13px;
+    }
+    .foot{
+      display:flex; justify-content:space-between; align-items:center;
+      gap:14px; flex-wrap:wrap;
+    }
+
+    /* Modal */
+    .backdrop{
+      position:fixed; inset:0; z-index:100;
+      background: rgba(0,0,0,.45);
+      display:none;
+      align-items:center; justify-content:center;
+      padding:18px;
+    }
+    .modal{
+      width:min(520px, 100%);
+      background:#fff;
+      border-radius:18px;
+      border:1px solid var(--line);
+      overflow:hidden;
+    }
+    .mHead{
+      display:flex; justify-content:space-between; align-items:center;
+      padding:14px 16px;
+      border-bottom:1px solid var(--line);
+    }
+    .mHead strong{ font-size:14px; }
+    .x{
+      height:34px; width:34px;
+      border-radius:12px;
+      border:1px solid var(--line);
+      background:#fff;
+      cursor:pointer;
+      font-weight:900;
+    }
+    .mBody{ padding:16px; }
+    label{ display:block; font-size:12px; color:var(--muted); margin:10px 0 6px; }
+    input,select{
+      width:100%; height:42px; padding:0 12px;
+      border-radius:12px;
+      border:1px solid var(--line);
+      font-size:14px;
+      outline:none;
+    }
+    input:focus,select:focus{ border-color:#000; }
+    .mFoot{
+      padding:14px 16px;
+      border-top:1px solid var(--line);
+      display:flex; justify-content:flex-end; gap:10px; flex-wrap:wrap;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- NAV -->
+  <header>
+    <div class="wrap">
+      <div class="nav">
+        <div class="left">
+          <a class="brand" href="#top">
+            <img src="logo.png" alt="LabuKP logo" />
+            <span>LabuKP</span>
+          </a>
+
+          <nav class="menu" aria-label="Navegación">
+            <a href="#ofrecemos">Qué ofrecemos</a>
+            <a href="#faq">Preguntas frecuentes</a>
+            <a href="#descargar">App</a>
+          </nav>
+        </div>
+
+        <div class="right">
+          <button class="hamb" id="hamb" aria-label="Menú"><span></span></button>
+          <button class="btn navBtn" id="btnLogin">Iniciar sesión</button>
+          <button class="btn blue" id="btnRegistro">Registrarse</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <main id="top" class="section" style="border-bottom:0;">
+    <div class="wrap">
+      <div class="grid">
+        <div class="copy">
+          <h1>Conectá un servicio en minutos con LabuKP.</h1>
+          <p>
+            LKP une clientes con profesionales para trabajos del día a día. Simple,
+            directo y pensado para conectar rápido.
+          </p>
+          <div class="actions">
+            <button class="btn invertHover" id="btnSolicitar">Solicitar servicio</button>
+            <button class="btn invertHover" id="btnPro">Soy profesional</button>
+          </div>
+          <a class="link" href="#ofrecemos">Ver cómo funciona →</a>
+        </div>
+
+        <div class="media">
+          <img src="heroUno.png" alt="LabuKP - Hero" />
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- QUÉ OFRECEMOS -->
+  <section id="ofrecemos" class="section">
+    <div class="wrap">
+      <div class="grid reverse">
+        <div class="media">
+          <img src="heroDos.png" alt="LabuKP - Qué ofrecemos" />
+        </div>
+
+        <div class="copy">
+          <h2>Qué ofrecemos</h2>
+          <p>
+            Una plataforma para encontrar y coordinar servicios sin pantallas de más:
+            perfil claro, contacto rápido y todo lo esencial primero.
+          </p>
+          <div class="actions">
+            <a class="link" href="#faq">Ver preguntas frecuentes →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="section">
+    <div class="wrap">
+      <div class="grid">
+        <div class="copy">
+          <h2>Preguntas frecuentes</h2>
+          <p>Respuestas puntuales para empezar sin trabas.</p>
+
+          <div style="margin-top:18px;">
+            <details open>
+              <summary>¿Cómo solicito un servicio? <span>+</span></summary>
+              <div class="ans">Elegís la categoría, indicás tu zona y coordinás con el profesional.</div>
+            </details>
+            <details>
+              <summary>¿Cómo me registro como profesional? <span>+</span></summary>
+              <div class="ans">Completás tu perfil, tus servicios y quedás visible para recibir consultas.</div>
+            </details>
+            <details>
+              <summary>¿Qué tipos de servicios hay? <span>+</span></summary>
+              <div class="ans">Los más comunes: electricidad, plomería, pintura, limpieza, herrería, etc. (configurable).</div>
+            </details>
+            <details>
+              <summary>¿LKP gestiona pagos? <span>+</span></summary>
+              <div class="ans">En el MVP podés empezar sin pagos. Luego podés sumar pagos dentro de la app si querés.</div>
+            </details>
+          </div>
+        </div>
+
+        <div class="media">
+          <img src="heroTres.png" alt="LabuKP - FAQ" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- APP / DESCARGA -->
+  <section id="descargar" class="section" style="border-bottom:0;">
+    <div class="wrap">
+      <div class="grid reverse">
+        <div class="media">
+          <!-- Reuso heroDos; cambiá si querés otra -->
+          <img src="heroDos.png" alt="LabuKP - App / Descarga" />
+        </div>
+
+        <div class="copy">
+          <h2>Es más fácil desde la app</h2>
+          <p>
+            Escaneá el QR o descargá la app para registrarte, solicitar servicios o gestionar tu perfil profesional.
+          </p>
+          <div class="actions">
+            <button class="btn blue" id="btnRegistro2">Registrarse</button>
+            <button class="btn" id="btnAbrirModal">Gestionar registro</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot">
+        <div>© <span id="year"></span> LabuKP (LKP)</div>
+        <div style="display:flex; gap:14px; flex-wrap:wrap;">
+          <a href="#">Privacidad</a>
+          <a href="#">Términos</a>
+          <a href="#">Soporte</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL -->
+  <div class="backdrop" id="backdrop" role="dialog" aria-modal="true" aria-labelledby="mtitle">
+    <div class="modal">
+      <div class="mHead">
+        <strong id="mtitle">Gestionar registro</strong>
+        <button class="x" id="close" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="mBody">
+        <label for="rol">Quiero usar LabuKP como</label>
+        <select id="rol">
+          <option value="cliente">Cliente</option>
+          <option value="pro">Profesional</option>
+        </select>
+
+        <label for="zona">Zona / Ciudad</label>
+        <input id="zona" placeholder="Asunción, San Lorenzo..." />
+
+        <label for="tel">Teléfono / WhatsApp</label>
+        <input id="tel" placeholder="+595..." />
+
+        <div id="extraPro" style="display:none;">
+          <label for="cat">Categoría (profesional)</label>
+          <input id="cat" placeholder="Ej: Electricidad, Plomería..." />
+        </div>
+      </div>
+      <div class="mFoot">
+        <button class="btn" id="goCliente">Solicitar</button>
+        <button class="btn blue" id="goPro">Crear perfil</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', (e) => {
+        const id = a.getAttribute('href');
+        if (!id || id === '#') return;
+        const el = document.querySelector(id);
+        if (!el) return;
+        e.preventDefault();
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    // Modal
+    const backdrop = document.getElementById('backdrop');
+    const openModal = () => backdrop.style.display = 'flex';
+    const closeModal = () => backdrop.style.display = 'none';
+
+    document.getElementById('close').addEventListener('click', closeModal);
+    backdrop.addEventListener('click', (e) => { if (e.target === backdrop) closeModal(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+
+    // Open triggers
+    ['btnRegistro','btnRegistro2','btnAbrirModal','btnLogin','btnSolicitar','btnPro','hamb'].forEach(id=>{
+      const el = document.getElementById(id);
+      if (el) el.addEventListener('click', openModal);
+    });
+
+    // Role extra field
+    const rol = document.getElementById('rol');
+    const extraPro = document.getElementById('extraPro');
+    const sync = () => extraPro.style.display = (rol.value === 'pro') ? 'block' : 'none';
+    rol.addEventListener('change', sync);
+    sync();
+
+    // Demo actions
+    const getData = () => ({
+      rol: rol.value,
+      zona: document.getElementById('zona').value.trim(),
+      tel: document.getElementById('tel').value.trim(),
+      cat: document.getElementById('cat')?.value?.trim() || ''
+    });
+
+    document.getElementById('goCliente').addEventListener('click', () => {
+      const d = getData();
+      alert(`Solicitud (demo)\nZona: ${d.zona}\nTel: ${d.tel}`);
+      closeModal();
+    });
+
+    document.getElementById('goPro').addEventListener('click', () => {
+      const d = getData();
+      alert(`Registro Pro (demo)\nZona: ${d.zona}\nCategoría: ${d.cat}\nTel: ${d.tel}`);
+      closeModal();
+    });
+  </script>
+</body>
+</html>

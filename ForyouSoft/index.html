@@ -1,0 +1,666 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ForyouSoft</title>
+  <meta name="description" content="Te hacemos tu página web. Pedí presupuesto y enviá imágenes por WhatsApp. Portal de clientes para soporte, cambios y cotizaciones." />
+
+  <!-- Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+
+<body class="bg-soft">
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg sticky-top glass-nav border-bottom">
+    <div class="container py-2">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="#inicio" aria-label="ForyouSoft - Inicio">
+        <span class="logo-wrap">
+          <!-- Logo SVG -->
+          <svg width="34" height="34" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="g" x1="10" y1="10" x2="54" y2="54" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#5eead4"/>
+                <stop offset="1" stop-color="#60a5fa"/>
+              </linearGradient>
+            </defs>
+            <path d="M32 6c14.36 0 26 11.64 26 26S46.36 58 32 58 6 46.36 6 32 17.64 6 32 6Z" fill="rgba(2,6,23,.06)" stroke="rgba(2,6,23,.10)"/>
+            <path d="M18 34c0-9.94 8.06-18 18-18h10v8H36c-5.52 0-10 4.48-10 10v2h20v8H18v-10Z" fill="url(#g)"/>
+            <path d="M28 30h22v8H28z" fill="rgba(2,6,23,.78)"/>
+          </svg>
+        </span>
+
+        <span class="d-flex flex-column lh-sm">
+          <strong class="brand-title">ForyouSoft</strong>
+          <!-- <small class="text-secondary fw-semibold">Te hacemos tu página web</small> -->
+        </span>
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="nav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2 mt-3 mt-lg-0">
+          <li class="nav-item"><a class="nav-link fw-semibold" href="#servicios">Servicios</a></li>
+          <li class="nav-item"><a class="nav-link fw-semibold" href="#soporte">Soporte</a></li>
+          <li class="nav-item"><a class="nav-link fw-semibold" href="#importancia">¿Por qué una web?</a></li>
+          <li class="nav-item"><a class="nav-link fw-semibold" href="#faq">FAQ</a></li>
+          <li class="nav-item ms-lg-2">
+            <button class="btn btn-outline-primary rounded-pill px-3 fw-semibold" id="openLogin">
+              <i class="bi bi-person-lock me-1"></i> Portal Clientes
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header id="inicio" class="hero py-5">
+    <div class="container py-4">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+          <span class="badge soft-badge rounded-pill px-3 py-2 mb-3">
+            <i class="bi bi-lightning-charge-fill me-1"></i> Webs modernas • Rápidas • Responsivas
+          </span>
+
+          <h1 class="display-5 fw-bold lh-sm mb-3">
+            Te hacemos tu página web <span class="text-gradient">a medida</span>, sin complicarte.
+          </h1>
+
+          <p class="text-secondary fs-5 mb-4">
+            Pedí presupuesto y mandanos tus consultas por WhatsApp al
+            <strong class="text-dark">0986 511 406</strong>.
+            También podés entrar al Portal de Clientes para solicitar cambios, soporte, cotizaciones o una web desde cero.
+          </p>
+
+          <div class="d-flex flex-wrap gap-2">
+            <a class="btn btn-primary btn-lg rounded-pill px-4 fw-semibold" href="#presupuesto">
+              Pedir presupuesto
+            </a>
+            <a class="btn btn-outline-primary btn-lg rounded-pill px-4 fw-semibold" id="waHero" href="#" rel="noopener">
+              <i class="bi bi-whatsapp me-1"></i> Enviar por WhatsApp
+            </a>
+          </div>
+
+          <div class="row g-3 mt-4">
+            <div class="col-md-4">
+              <div class="mini-stat p-3 rounded-4">
+                <div class="fw-bold">Entrega rápida</div>
+                <div class="text-secondary small">y diseño profesional</div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="mini-stat p-3 rounded-4">
+                <div class="fw-bold">Soporte</div>
+                <div class="text-secondary small">fácil y directo</div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="mini-stat p-3 rounded-4">
+                <div class="fw-bold">Sin vueltas</div>
+                <div class="text-secondary small">mejoras cuando necesites</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-5">
+          <div class="card shadow-soft border-0 rounded-5 overflow-hidden">
+            <div class="card-body p-4">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-2 fw-semibold">
+                  Panel Demo
+                </span>
+                <span class="text-success fw-semibold small">
+                  <span class="dot-online me-1"></span> Online
+                </span>
+              </div>
+
+              <div class="vstack gap-2">
+                <div class="d-flex align-items-center gap-3 p-3 rounded-4 soft-tile">
+                  <div class="tile-ico"><i class="bi bi-globe2"></i></div>
+                  <div class="flex-grow-1">
+                    <div class="fw-bold">Tu Web</div>
+                    <div class="text-secondary small">Vista previa + link</div>
+                  </div>
+                  <span class="badge bg-light text-dark border rounded-pill px-3">Activo</span>
+                </div>
+
+                <div class="d-flex align-items-center gap-3 p-3 rounded-4 soft-tile">
+                  <div class="tile-ico"><i class="bi bi-headset"></i></div>
+                  <div class="flex-grow-1">
+                    <div class="fw-bold">Soporte</div>
+                    <div class="text-secondary small">Tickets y cambios</div>
+                  </div>
+                  <span class="badge bg-success-subtle text-success border rounded-pill px-3">24/7</span>
+                </div>
+
+                <div class="d-flex align-items-center gap-3 p-3 rounded-4 soft-tile">
+                  <div class="tile-ico"><i class="bi bi-receipt"></i></div>
+                  <div class="flex-grow-1">
+                    <div class="fw-bold">Cotización</div>
+                    <div class="text-secondary small">Agregar secciones / funciones</div>
+                  </div>
+                  <span class="badge bg-primary-subtle text-primary border rounded-pill px-3">Nuevo</span>
+                </div>
+
+                <hr class="my-3">
+
+                <p class="text-secondary mb-3">
+                  Este diseño ya viene con Portal de Clientes listo para conectar a tu base de datos.
+                </p>
+
+                <button class="btn btn-primary btn-lg rounded-pill w-100 fw-semibold" id="openLoginCard">
+                  Entrar al Portal
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- SERVICIOS -->
+  <section id="servicios" class="py-5">
+    <div class="container py-3">
+      <div class="text-center mb-4">
+        <h2 class="fw-bold mb-2">Servicios</h2>
+        <p class="text-secondary mb-0">Elegí lo que necesitás hoy. Y si después querés más, lo ampliamos.</p>
+      </div>
+
+      <div class="row g-3">
+        <div class="col-md-6 col-lg-4">
+          <div class="card h-100 border-0 shadow-soft rounded-5">
+            <div class="card-body p-4">
+              <div class="icon-pill mb-3"><i class="bi bi-stars"></i></div>
+              <h5 class="fw-bold">Web desde cero</h5>
+              <p class="text-secondary">Landing, catálogo, corporativa o portfolio. Perfecta en celular y PC.</p>
+              <ul class="text-secondary small mb-0">
+                <li>Diseño moderno</li>
+                <li>Optimizada para velocidad</li>
+                <li>Preparada para crecer</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="card h-100 border-0 shadow-soft rounded-5">
+            <div class="card-body p-4">
+              <div class="icon-pill mb-3"><i class="bi bi-magic"></i></div>
+              <h5 class="fw-bold">Mejoras y cambios</h5>
+              <p class="text-secondary">Si tu web ya existe, la mejoramos: estilo, textos, secciones y más.</p>
+              <ul class="text-secondary small mb-0">
+                <li>Rediseño visual</li>
+                <li>Botones WhatsApp / redes</li>
+                <li>Formularios, galerías, mapas</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-4">
+          <div class="card h-100 border-0 shadow-soft rounded-5">
+            <div class="card-body p-4">
+              <div class="icon-pill mb-3"><i class="bi bi-person-badge"></i></div>
+              <h5 class="fw-bold">Portal de Clientes</h5>
+              <p class="text-secondary">Entrá, mirá tu proyecto y pedí soporte/cambios de forma ordenada.</p>
+              <ul class="text-secondary small mb-0">
+                <li>Tickets de soporte</li>
+                <li>Agenda de asistencia</li>
+                <li>Cotizaciones y mejoras</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SOPORTE -->
+  <section id="soporte" class="py-5 section-soft">
+    <div class="container py-3">
+      <div class="row align-items-start g-4">
+        <div class="col-lg-7">
+          <h2 class="fw-bold mb-3">Soporte y suscripción</h2>
+          <p class="text-secondary fs-5">
+            Te podés suscribir al servicio de soporte para tener prioridad, seguimiento y orden.
+            <strong class="text-dark">No hay cargos extra por estar suscrito</strong>:
+            la suscripción es para que tengas atención y gestión continua cuando aparezcan problemas o quieras mejorar tu web.
+          </p>
+
+          <div class="row g-3 mt-2">
+            <!-- <div class="col-md-4">
+              <div class="p-3 rounded-4 soft-tile h-100">
+                <div class="fw-bold">Cuando algo falla</div>
+                <div class="text-secondary small">lo reportás y lo atendemos rápido</div>
+              </div>
+            </div> -->
+            <div class="col-md-4">
+              <div class="p-3 rounded-4 soft-tile h-100">
+                <div class="fw-bold">Cuando querés mejorar</div>
+                <div class="text-secondary small">pedís cambios o nuevas secciones</div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="p-3 rounded-4 soft-tile h-100">
+                <div class="fw-bold">Cuando querés crecer</div>
+                <div class="text-secondary small">cotizás funciones nuevas</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="d-flex flex-wrap gap-2 mt-4">
+            <a class="btn btn-primary btn-lg rounded-pill px-4 fw-semibold" href="#presupuesto">
+              Suscribirme / Pedir soporte
+            </a>
+            <button class="btn btn-outline-primary btn-lg rounded-pill px-4 fw-semibold" id="openLogin2">
+              Entrar al Portal
+            </button>
+          </div>
+        </div>
+
+        <div class="col-lg-5">
+          <div class="card border-0 shadow-soft rounded-5">
+            <div class="card-body p-4">
+              <h5 class="fw-bold mb-2">Soporte (Plan base)</h5>
+              <p class="text-secondary mb-3">Ideal para clientes que quieren respaldo y orden.</p>
+
+              <div class="vstack gap-2 text-secondary">
+                <div><i class="bi bi-check2-circle text-success me-2"></i> Tickets y seguimiento</div>
+                <div><i class="bi bi-check2-circle text-success me-2"></i> Agenda de soporte</div>
+                <div><i class="bi bi-check2-circle text-success me-2"></i> Solicitud de cambios</div>
+                <div><i class="bi bi-check2-circle text-success me-2"></i> Cotización de mejoras</div>
+              </div>
+
+              <div class="small text-secondary mt-3">
+                * La suscripción no agrega costos por sí sola. Cambios y trabajos nuevos se presupuestan según lo pedido.
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- IMPORTANCIA -->
+  <section id="importancia" class="py-5">
+    <div class="container py-3">
+      <div class="text-center mb-4">
+        <h2 class="fw-bold mb-2">¿Por qué es importante tener una página web?</h2>
+        <p class="text-secondary mb-0">Porque hoy la gente busca en internet antes de comprar o confiar.</p>
+      </div>
+
+      <div class="row g-3">
+        <div class="col-md-6">
+          <div class="card border-0 shadow-soft rounded-5">
+            <div class="card-body p-4">
+              <h5 class="fw-bold">Confianza inmediata</h5>
+              <p class="text-secondary mb-0">Una web prolija hace que te tomen en serio. Es tu “local” abierto 24/7.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card border-0 shadow-soft rounded-5">
+            <div class="card-body p-4">
+              <h5 class="fw-bold">Más ventas y consultas</h5>
+              <p class="text-secondary mb-0">Con WhatsApp y formularios claros, la gente pregunta y compra más fácil.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card border-0 shadow-soft rounded-5">
+            <div class="card-body p-4">
+              <h5 class="fw-bold">Presencia en Google</h5>
+              <p class="text-secondary mb-0">Te encuentran por tu nombre y tus servicios (SEO básico bien hecho).</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card border-0 shadow-soft rounded-5">
+            <div class="card-body p-4">
+              <h5 class="fw-bold">Escalabilidad</h5>
+              <p class="text-secondary mb-0">Arrancás simple y luego agregás secciones, reservas, tienda, pagos, etc.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PRESUPUESTO -->
+  <section id="presupuesto" class="py-5 section-soft">
+    <div class="container py-3">
+      <div class="text-center mb-4">
+        <h2 class="fw-bold mb-2">Pedir presupuesto</h2>
+        <p class="text-secondary mb-0">Contanos qué querés y mandanos imágenes por WhatsApp. Respondemos con propuesta y precio.</p>
+      </div>
+
+      <div class="row g-3 align-items-start">
+        <div class="col-lg-7">
+          <div class="card border-0 shadow-soft rounded-5">
+            <div class="card-body p-4">
+              <form id="quoteForm">
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label class="form-label fw-semibold">Nombre</label>
+                    <input class="form-control form-control-lg rounded-4" type="text" name="nombre" placeholder="Tu nombre" required>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label fw-semibold">WhatsApp</label>
+                    <input class="form-control form-control-lg rounded-4" type="tel" name="telefono" placeholder="Ej: 0986..." required>
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label fw-semibold">¿Qué necesitás?</label>
+                    <select class="form-select form-select-lg rounded-4" name="tipo" required>
+                      <option value="" selected disabled>Elegí una opción</option>
+                      <option>Web desde cero</option>
+                      <option>Mejoras / cambios</option>
+                      <option>Soporte</option>
+                      <option>Cotización para agregar funciones</option>
+                    </select>
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label fw-semibold">Mensaje</label>
+                    <textarea class="form-control rounded-4" name="mensaje" rows="5" placeholder="Ej: Quiero una web tipo catálogo, botón WhatsApp, sección opiniones, etc." required></textarea>
+                  </div>
+
+                  <div class="col-12 d-flex flex-wrap gap-2 mt-2">
+                    <button type="submit" class="btn btn-primary btn-lg rounded-pill px-4 fw-semibold">
+                      <i class="bi bi-whatsapp me-1"></i> Enviar por WhatsApp
+                    </button>
+                    <button type="button" class="btn btn-outline-primary btn-lg rounded-pill px-4 fw-semibold" id="openLogin3">
+                      Ya soy cliente (Portal)
+                    </button>
+                  </div>
+
+                  <div class="col-12">
+                    <div class="small text-secondary">
+                      Tip: también podés enviar imágenes, logos o referencias por WhatsApp al <strong class="text-dark">0986 511 406</strong>.
+                    </div>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-5">
+          <div class="card border-0 shadow-soft rounded-5 mb-3">
+            <div class="card-body p-4">
+              <h5 class="fw-bold mb-2">¿Qué incluye una web “bien hecha”?</h5>
+              <ul class="text-secondary mb-0">
+                <li>Diseño responsive (celular/PC)</li>
+                <li>Botón WhatsApp + redes</li>
+                <li>Textos claros y ordenados</li>
+                <li>Velocidad y seguridad básica</li>
+                <li>Preparada para crecer</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card border-0 shadow-soft rounded-5">
+            <div class="card-body p-4">
+              <h5 class="fw-bold mb-2">Envíanos tus imágenes</h5>
+              <p class="text-secondary">Fotos de productos, logos, ejemplos de páginas que te gustan, colores, etc.</p>
+              <a class="btn btn-primary btn-lg rounded-pill w-100 fw-semibold" id="waSide" href="#" rel="noopener">
+                <i class="bi bi-whatsapp me-1"></i> Abrir WhatsApp
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="py-5">
+    <div class="container py-3">
+      <div class="text-center mb-4">
+        <h2 class="fw-bold mb-2">Preguntas frecuentes</h2>
+        <p class="text-secondary mb-0">Respuestas claras para que avances sin dudas.</p>
+      </div>
+
+      <div class="accordion shadow-soft rounded-5 overflow-hidden" id="faqAcc">
+        <div class="accordion-item border-0">
+          <h2 class="accordion-header">
+            <button class="accordion-button fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#f1">
+              ¿Cómo pido presupuesto?
+            </button>
+          </h2>
+          <div id="f1" class="accordion-collapse collapse show" data-bs-parent="#faqAcc">
+            <div class="accordion-body text-secondary">
+              Completá el formulario y se arma el mensaje automático por WhatsApp. También podés escribir directo al <strong class="text-dark">0986 511 406</strong> y enviar imágenes.
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item border-0">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#f2">
+              ¿Qué es el Portal de Clientes?
+            </button>
+          </h2>
+          <div id="f2" class="accordion-collapse collapse" data-bs-parent="#faqAcc">
+            <div class="accordion-body text-secondary">
+              Es tu “sesión” para ver tus proyectos, solicitar soporte/cambios, agendar asistencia y pedir cotizaciones para mejoras o un sitio nuevo.
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item border-0">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#f3">
+              ¿La suscripción de soporte tiene cargos extra?
+            </button>
+          </h2>
+          <div id="f3" class="accordion-collapse collapse" data-bs-parent="#faqAcc">
+            <div class="accordion-body text-secondary">
+              No. La suscripción sirve para organizar y dar seguimiento. Los trabajos nuevos o cambios grandes se cotizan según lo pedido.
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item border-0">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#f4">
+              ¿Puedo pedir una web desde 0 o agregar cosas a una que ya tengo?
+            </button>
+          </h2>
+          <div id="f4" class="accordion-collapse collapse" data-bs-parent="#faqAcc">
+            <div class="accordion-body text-secondary">
+              Ambas. Podés arrancar desde cero o mejorar lo existente: secciones, catálogo, formularios, optimización, etc.
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="py-4 border-top bg-white">
+    <div class="container">
+      <div class="row align-items-center g-3">
+        <div class="col-md-6">
+          <div class="fw-bold">ForyouSoft</div>
+          <div class="text-secondary small">Te hacemos tu página web. Pedí presupuesto y mandá imágenes por WhatsApp.</div>
+        </div>
+        <div class="col-md-6 text-md-end">
+          <a class="btn btn-primary rounded-pill fw-semibold px-3" id="waFooter" href="#" rel="noopener">
+            <i class="bi bi-whatsapp me-1"></i> WhatsApp 0986 511 406
+          </a>
+          <button class="btn btn-outline-primary rounded-pill fw-semibold px-3 ms-2" id="openLogin4">
+            Portal Clientes
+          </button>
+        </div>
+      </div>
+
+      <div class="text-center text-secondary small mt-3">
+        © <span id="year"></span> ForyouSoft. Todos los derechos reservados.
+      </div>
+    </div>
+  </footer>
+
+  <!-- WhatsApp FAB -->
+  <a class="wa-fab" id="waFloat" href="#" rel="noopener" aria-label="WhatsApp">
+    <i class="bi bi-whatsapp"></i>
+  </a>
+
+  <!-- MODAL LOGIN (Bootstrap) -->
+  <div class="modal fade" id="loginModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 rounded-5 shadow-soft">
+        <div class="modal-header border-0 pb-0">
+          <div>
+            <h5 class="modal-title fw-bold">Portal de Clientes</h5>
+            <div class="text-secondary small">Entrá para ver tus proyectos y pedir soporte/cambios.</div>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+
+        <div class="modal-body pt-3">
+          <form id="loginForm" class="vstack gap-3">
+            <div>
+              <label class="form-label fw-semibold">Email</label>
+              <input type="email" class="form-control form-control-lg rounded-4" name="email" placeholder="cliente@correo.com" required>
+            </div>
+
+            <div>
+              <label class="form-label fw-semibold">Contraseña</label>
+              <input type="password" class="form-control form-control-lg rounded-4" name="password" placeholder="••••••••" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg rounded-pill fw-semibold w-100">
+              Entrar
+            </button>
+
+            <div class="small text-secondary">
+              Demo: <strong class="text-dark">cliente@demo.com</strong> / <strong class="text-dark">123456</strong>
+            </div>
+
+            <div class="d-flex justify-content-between small">
+              <a class="link-primary fw-semibold" href="#presupuesto" data-bs-dismiss="modal">Soy nuevo, quiero presupuesto</a>
+              <a class="link-primary fw-semibold" href="#" id="waLogin">Necesito ayuda</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DASHBOARD (demo) -->
+  <section class="py-5" id="dashboard" hidden>
+    <div class="container">
+      <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
+        <div>
+          <h2 class="fw-bold mb-1">Mi Panel</h2>
+          <div class="text-secondary">Proyectos, soporte, cambios y cotizaciones.</div>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+          <button class="btn btn-outline-primary rounded-pill fw-semibold" id="newTicket">
+            <i class="bi bi-headset me-1"></i> Pedir soporte
+          </button>
+          <button class="btn btn-primary rounded-pill fw-semibold" id="newQuote">
+            <i class="bi bi-receipt me-1"></i> Nueva cotización
+          </button>
+          <button class="btn btn-outline-secondary rounded-pill fw-semibold" id="logout">
+            Salir
+          </button>
+        </div>
+      </div>
+
+      <div class="row g-3">
+        <div class="col-lg-4">
+          <div class="card border-0 shadow-soft rounded-5 h-100">
+            <div class="card-body p-4">
+              <h5 class="fw-bold">Mis páginas</h5>
+
+              <div class="p-3 rounded-4 soft-tile d-flex justify-content-between align-items-center mt-3">
+                <div>
+                  <div class="fw-semibold">Proyecto 01</div>
+                  <div class="text-secondary small">Estado: Activo</div>
+                </div>
+                <a class="link-primary fw-semibold" href="#" title="Link de ejemplo">Ver</a>
+              </div>
+
+              <div class="p-3 rounded-4 soft-tile d-flex justify-content-between align-items-center mt-2">
+                <div>
+                  <div class="fw-semibold">Proyecto 02</div>
+                  <div class="text-secondary small">Estado: En mejora</div>
+                </div>
+                <a class="link-primary fw-semibold" href="#" title="Link de ejemplo">Ver</a>
+              </div>
+
+              <div class="small text-secondary mt-3">* Demo. Se conecta a tu backend.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-4">
+          <div class="card border-0 shadow-soft rounded-5 h-100">
+            <div class="card-body p-4">
+              <h5 class="fw-bold">Solicitar cambios</h5>
+
+              <form id="changeForm" class="vstack gap-2 mt-3">
+                <input class="form-control rounded-4" name="titulo" placeholder="Título (ej: agregar sección)" required>
+                <textarea class="form-control rounded-4" name="detalle" rows="4" placeholder="Explicá el cambio…" required></textarea>
+                <button class="btn btn-primary rounded-pill fw-semibold">Enviar solicitud</button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-4">
+          <div class="card border-0 shadow-soft rounded-5 h-100">
+            <div class="card-body p-4">
+              <h5 class="fw-bold">Agendar soporte</h5>
+
+              <form id="scheduleForm" class="vstack gap-2 mt-3">
+                <input class="form-control rounded-4" type="date" name="fecha" required>
+                <input class="form-control rounded-4" type="time" name="hora" required>
+                <select class="form-select rounded-4" name="canal" required>
+                  <option value="" selected disabled>Canal</option>
+                  <option>WhatsApp</option>
+                  <option>Llamada</option>
+                  <option>Remoto (AnyDesk/TeamViewer)</option>
+                </select>
+                <button class="btn btn-outline-primary rounded-pill fw-semibold">Solicitar agenda</button>
+              </form>
+
+              <div class="small text-secondary mt-2">Te confirmamos por WhatsApp.</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Tu JS (el mismo de antes, adaptado al modal Bootstrap) -->
+  <script src="script.js"></script>
+</body>
+</html>
