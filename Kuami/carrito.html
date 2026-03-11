@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Carrito | Kuami</title>
+
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/pages/carrito.css">
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg fixed-top bg-white">
+    <div class="container">
+      <a class="navbar-brand fw-bold d-flex align-items-center" href="index.html">
+        <img src="assets/logo.png" alt="Logo" height="40" class="me-2">
+      </a>
+
+      <div class="ms-auto d-flex gap-2">
+        <a href="index.html" class="btn btn-outline-primary">
+          <i class="bi bi-arrow-left"></i> Seguir comprando
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container" style="padding-top:92px;padding-bottom:64px">
+    <h1 class="h3 mb-3">
+      Carrito
+      <span id="count" class="badge bg-secondary align-middle">0</span>
+    </h1>
+
+    <div id="empty" class="alert alert-info d-none">
+      Tu carrito está vacío. Agregá productos desde la tienda.
+    </div>
+
+    <div class="table-responsive">
+      <table class="table align-middle" id="cartTable">
+        <thead class="table-light">
+          <tr>
+            <th style="width:70px"></th>
+            <th>Producto</th>
+            <th class="text-end">Precio</th>
+            <th style="width:130px" class="text-center">Cantidad</th>
+            <th class="text-end">Subtotal</th>
+            <th style="width:60px"></th>
+          </tr>
+        </thead>
+        <tbody id="cartBody"></tbody>
+      </table>
+    </div>
+
+    <div class="row g-4 mt-2">
+      <div class="col-lg-6">
+        <div class="card p-3">
+          <h5 class="mb-3">Entrega</h5>
+
+          <div class="row g-2">
+            <div class="col-12">
+              <label class="form-label">Método</label>
+              <select id="shipping" class="form-select">
+                <option value="0">Retiro en tienda — Gs. 0</option>
+                <option value="15000">Delivery Asunción — Gs. 15.000</option>
+                <option value="25000">Delivery Gran Asunción — Gs. 25.000</option>
+              </select>
+            </div>
+
+            <div class="col-12">
+              <label class="form-label">Notas para el pedido (opcional)</label>
+              <textarea id="notes" class="form-control" rows="2" placeholder="Ej.: Copa con nombre Ana, color dorado"></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="card p-3">
+          <h5 class="mb-3">Resumen</h5>
+
+          <ul class="list-unstyled mb-3">
+            <li class="d-flex justify-content-between">
+              <span>Subtotal</span>
+              <strong id="subtotal">Gs. 0</strong>
+            </li>
+            <li class="d-flex justify-content-between">
+              <span>Envío</span>
+              <strong id="ship">Gs. 0</strong>
+            </li>
+            <li class="d-flex justify-content-between fs-5 border-top pt-2">
+              <span>Total</span>
+              <strong id="total">Gs. 0</strong>
+            </li>
+          </ul>
+
+          <div class="d-flex gap-2 flex-wrap">
+            <button id="clearBtn" class="btn btn-outline-danger">
+              <i class="bi bi-trash"></i> Vaciar
+            </button>
+
+            <a id="waBtn" class="btn btn-primary flex-grow-1" target="_blank" rel="noopener">
+              Generar pedido
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="py-4 bg-light">
+    <div class="container text-center small">© <span id="yy"></span> Kuami</div>
+  </footer>
+
+  <!-- Modal: Datos para pedido -->
+  <div class="modal fade" id="modalCheckout" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-4">
+        <div class="modal-header">
+          <h5 class="modal-title">Finalizar pedido</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+
+        <div class="modal-body">
+          <form id="checkoutForm" class="needs-validation" novalidate>
+            <div class="row g-2">
+              <div class="col-6">
+                <label class="form-label">Nombre</label>
+                <input id="ckNombre" class="form-control" required>
+                <div class="invalid-feedback">Ingresá tu nombre.</div>
+              </div>
+
+              <div class="col-6">
+                <label class="form-label">Apellido</label>
+                <input id="ckApellido" class="form-control" required>
+                <div class="invalid-feedback">Ingresá tu apellido.</div>
+              </div>
+
+              <div class="col-6">
+                <label class="form-label">Teléfono</label>
+                <input id="ckTelefono" class="form-control" inputmode="numeric" placeholder="Ej: 0984..." required>
+                <div class="invalid-feedback">Ingresá tu teléfono.</div>
+              </div>
+
+              <div class="col-6">
+                <label class="form-label">Cédula</label>
+                <input id="ckCedula" class="form-control" inputmode="numeric" placeholder="Ej: 1234567" required>
+                <div class="invalid-feedback">Ingresá tu cédula.</div>
+              </div>
+
+              <div class="col-12">
+                <label class="form-label">Correo</label>
+                <input id="ckCorreo" type="email" class="form-control" placeholder="tu@email.com" required>
+                <div class="invalid-feedback">Ingresá un correo válido.</div>
+              </div>
+            </div>
+
+            <hr class="my-3">
+
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="ckFactura">
+              <label class="form-check-label" for="ckFactura">Preciso factura</label>
+            </div>
+
+            <div id="facturaBox" class="border rounded-3 p-3 mt-2 d-none">
+              <div class="row g-2">
+                <div class="col-6">
+                  <label class="form-label">RUC / Cédula</label>
+                  <input id="ckRuc" class="form-control" placeholder="Se completa con tu cédula">
+                </div>
+                <div class="col-6">
+                  <label class="form-label">Razón social</label>
+                  <input id="ckRazon" class="form-control" placeholder="Se completa con tu nombre">
+                </div>
+              </div>
+              <div class="form-text">Podés editar estos datos si necesitás.</div>
+            </div>
+
+            <hr class="my-3">
+
+            <div class="border rounded-3 p-3">
+              <div class="fw-semibold mb-2">Verificación</div>
+
+              <div class="d-flex align-items-center gap-3 flex-wrap">
+                <canvas id="captchaCanvas" width="170" height="54" class="border rounded-3"></canvas>
+
+                <div class="flex-grow-1" style="min-width:220px">
+                  <input id="ckCaptchaA" class="form-control" placeholder="Escribí el texto" required>
+                  <div class="invalid-feedback">Ingresá el captcha.</div>
+                  <div class="text-danger small mt-1 d-none" id="ckCaptchaErr">Captcha incorrecto.</div>
+
+                  <button type="button" class="btn btn-sm btn-outline-secondary mt-2" id="ckCaptchaRefresh">
+                    Cambiar captcha
+                  </button>
+                </div>
+              </div>
+
+              <div class="form-text mt-2">No distingue mayúsculas/minúsculas.</div>
+            </div>
+
+            <div class="mt-3 d-grid">
+              <button type="submit" class="btn btn-primary" id="btnGenerarPedido">Aceptar</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Pedido generado -->
+  <div class="modal fade" id="modalPedidoOk" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-4">
+        <div class="modal-header">
+          <h5 class="modal-title">Pedido generado</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+
+        <div class="modal-body">
+          <div id="pedidoOkMsg">
+            Pedido generado, muchas gracias. Nos pondremos en contacto con usted.
+          </div>
+
+          <div class="mt-3">
+            <label class="form-label text-secondary mb-1">Código de consulta</label>
+            <div class="d-flex gap-2">
+              <input id="pedidoCodigo" class="form-control" readonly>
+              <button type="button" class="btn btn-outline-secondary" id="btnCopiarCodigo">Copiar</button>
+            </div>
+            <div class="form-text">
+              Por favor guarde este código para consultar en la web sobre el estado de su pedido.
+            </div>
+          </div>
+
+          <div class="d-grid mt-3">
+            <button class="btn btn-success" id="btnAbrirWhatsApp">Finalizar pedido por WhatsApp</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/pages/carrito.js" defer></script>
+</body>
+</html>

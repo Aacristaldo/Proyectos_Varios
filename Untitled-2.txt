@@ -1,0 +1,56 @@
+REPORT z_oop_inheritence_demo.
+
+CLASS lcl_account DEFINITION.
+    PUBLIC SECTION.
+        METHOD:
+            constructor IMPORTING iv_owner TYPE string,
+            deposit IMPORTING iv_amount TYPE i,
+            show_balance.
+
+    PROTECTED SECTION.
+        DATA owner TYPE string.
+    
+    PRIVATE SECTION.
+        DATA balance TYPE i.
+ENDCLASS.
+
+CLASS lcl_account IMPLEMENTATION.
+    METHOD constructor.
+        owner = iv_owner.
+        balance = 0.
+    ENDMETHOD.
+
+    METHOD deposit.
+        balance = balance + iv_amount.
+    ENDMETHOD.
+
+    METHOD show_balance.
+        WRITE: / 'Owner:', owner.
+        WRITE: / 'Balance:', balance.
+    ENDMETHOD.
+ENDCLASS.
+
+CLASS lcl_savings_account DEFINITION.
+    INHERITING FROM lcl_account.
+
+    PUBLIC SECTION.
+        METHODS add_interest.
+
+ENDCLASS.
+
+CLASS lcl_savings_account IMPLEMENTATION.
+    METHOD add_interest.
+        deposit( iv_amount = 20 ).
+    ENDMETHOD.
+ENDCLASS.
+
+START-OF-SELECTION.
+
+DATA(lo_account) = 
+    NEW lcl_savings_account( iv_owner = 'Carlos' ).
+
+lo_account->deposit( iv_amount = 100 ).
+
+lo_account->add_interest( ).
+
+lo_account->show_balance( ).
